@@ -12,23 +12,23 @@
         <string id="player_settlement_06" text="This settlement is currently still under construction." />
         <string id="player_settlement_07" text="{TOWN} construction has completed!" />
         <string id="player_settlement_08" text="A player town has been created on a later save. Older saves are not supported and could cause save corruption or town 'ghosting'." />
-        <string id="player_settlement_09" text="Choose town culture" />
-        <string id="player_settlement_10" text="Choose the culture for {TOWN}" />
-        <string id="player_settlement_11" text="Choose village culture" />
-        <string id="player_settlement_12" text="Choose the culture for {VILLAGE}" />
+        <string id="player_settlement_local_09" text="Choose town culture" />
+        <string id="player_settlement_local_10" text="Choose the culture for {TOWN}" />
+        <string id="player_settlement_local_11" text="Choose village culture" />
+        <string id="player_settlement_local_12" text="Choose the culture for {VILLAGE}" />
         <string id="player_settlement_13" text="Build a Village" />
         <string id="player_settlement_14" text="Are you sure you want to build your village here?" />
         <string id="player_settlement_15" text="Choose village type" />
         <string id="player_settlement_16" text="Choose the type of primary product for {VILLAGE}" />
         <string id="player_settlement_17" text="Error saving settlement data!" />
-        <string id="player_settlement_18" text="Are you sure you want to build your castle here?" />
+        <string id="player_settlement_local_18" text="Are you sure you want to build your castle here?" />
         <string id="player_settlement_19" text="Build a Castle" />
-        <string id="player_settlement_20" text="Choose castle culture" />
-        <string id="player_settlement_21" text="Choose the culture for {CASTLE}" />
+        <string id="player_settlement_local_20" text="Choose castle culture" />
+        <string id="player_settlement_local_21" text="Choose the culture for {CASTLE}" />
         <string id="player_settlement_22" text="Choose village bound settlement" />
         <string id="player_settlement_23" text="Choose the settlement to which this village is bound" />
-        <string id="player_settlement_24" text="{SETTLEMENT_NAME} was founded by {HERO_NAME} of the {FACTION_TERM} on {BUILD_TIME}" />
-        <string id="player_settlement_25" text="I would like to review my options for building a settlement." />
+        <string id="player_settlement_local_24" text="{SETTLEMENT_NAME} was founded by {HERO_NAME} of the {FACTION_TERM} on {BUILD_TIME}" />
+        <string id="player_settlement_local_25" text="I would like to review my options for building a settlement." />
         <string id="player_settlement_26" text="We should build a town." />
         <string id="player_settlement_27" text="We should build a village." />
         <string id="player_settlement_28" text="We should build a castle." />
@@ -44,10 +44,10 @@
         <string id="player_settlement_38" text="Press {HELP_KEY} for help. \r\nPress {APPLY_KEY} to apply or press {ESC_KEY} to cancel.  \r\nUse {DEEP_EDIT_KEY} to switch from deep edit mode to placement mode. \r\nUse {CYCLE_MODIFIER_KEY} and {CYCLE_BACK_KEY} / {CYCLE_NEXT_KEY} to change selected sub model.\r\nUse {ROTATE_MODIFIER_KEY} and {MOUSE_CLICK} to reposition. \r\nUse {ROTATE_MODIFIER_KEY} and {ROTATE_BACK_KEY} / {ROTATE_NEXT_KEY} to change rotation. \r\nUse {ROTATE_MODIFIER_KEY} and {ROTATE_FORWARD_KEY} / {ROTATE_BACKWARD_KEY} to change forward rotation. \r\nUse {ROTATE_MODIFIER_KEY} + {ROTATE_MODIFIER_ALTERNATE} and {ROTATE_FORWARD_KEY} / {ROTATE_BACKWARD_KEY} to change axis rotation. \r\nUse {SCALE_MODIFIER_KEY} and {SCALE_BACK_KEY} / {SCALE_NEXT_KEY} to change scale. \r\nUse {CYCLE_MODIFIER_KEY} and {MOVE_UP_KEY} / {MOVE_DOWN_KEY} to move up or down. \r\nUse {DELETE_KEY} to delete selection. \r\nUse {UNDELETE_MODIFIER_KEY} and {DELETE_KEY} to un-delete previous deletion." />
 
         <!-- V6 Rebuild texts -->
-        <string id="player_settlement_39" text="Rebuild Player Settlement" />
-        <string id="player_settlement_40" text="We should rebuild this settlement." />
-        <string id="player_settlement_41" text="Rebuild Settlement" />
-        <string id="player_settlement_42" text="Rebuild {SETTLEMENT}" />
+        <string id="player_settlement_local_39" text="Rebuild Player Settlement" />
+        <string id="player_settlement_local_40" text="We should rebuild this settlement." />
+        <string id="player_settlement_local_41" text="Rebuild Settlement" />
+        <string id="player_settlement_local_42" text="Rebuild {SETTLEMENT}" />
       
       <!-- V7 War Sails texts -->
       <string id="player_settlement_43" text="Choose your port position. \r\nPress {HELP_KEY} for help. \r\nClick {MOUSE_CLICK} anywhere to apply or press {ESC_KEY} to go back to previous." />

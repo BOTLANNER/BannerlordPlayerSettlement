@@ -5,11 +5,11 @@
     </tags>
     <strings>
         <string id="player_settlement_n_01" text="Player Settlement" />
-        <string id="player_settlement_n_02" text=" (auto)" />
+        <string id="player_settlement_local_n_02" text=" (auto)" />
         <string id="player_settlement_n_03" text="Create a new save when building. By default, the current active save will be overwritten instead.  [ Default: OFF ]" />
         <string id="player_settlement_n_04" text="Create new save on build" />
-        <string id="player_settlement_n_05" text="Always hides the build panel until requirements are met for at least one build option. \nWhen using dialogue options, only available options will show, otherwise the unavailable ones will have hints describing why they are not available.  [ Default: OFF ]" />
-        <string id="player_settlement_n_06" text="Always Hide Until Ready" />
+        <string id="player_settlement_local_n_05" text="Always hides the build panel until requirements are met for at least one build option. \nWhen using dialogue options, only available options will show, otherwise the unavailable ones will have hints describing why they are not available.  [ Default: OFF ]" />
+        <string id="player_settlement_local_n_06" text="Always Hide Until Ready" />
         <string id="player_settlement_n_07" text="Always hides the build panel. Building can only be started by discussing with a companion (if enabled).  [ Default: OFF ]" />
         <string id="player_settlement_n_08" text="Immersive Mode" />
         <string id="player_settlement_n_09" text="Removes the build conversation options. Building can only be started using the build panel (if enabled).  [ Default: OFF ]" />
@@ -20,17 +20,17 @@
         <string id="player_settlement_n_14" text="Mouse Rotation Speed" />
         <string id="player_settlement_n_15" text="Speed at which rotation keys affect settlement when rotating. \nDefault game rotation keys are 'Q' and 'E', unless remapped. \nSettlement rotation applies when 'Alt' is held. [ Default: 100% ]" />
         <string id="player_settlement_n_16" text="Key Rotation Speed" />
-        <string id="player_settlement_n_17" text="Will limit settlement options to selected culture only. \nOtherwise will allow settlement options for all cultures. \nCycle visually between options by holding 'Shift' and using cycle keys. \nDefault cycle keys are 'Q' and 'E', unless remapped.  [ Default: ON ]" />
+        <string id="player_settlement_local_n_17" text="Will limit settlement options to selected culture only. \nOtherwise will allow settlement options for all cultures. \nCycle visually between options by holding 'Shift' and using cycle keys. \nDefault cycle keys are 'Q' and 'E', unless remapped.  [ Default: ON ]" />
         <string id="player_settlement_n_18" text="Selected Culture Only" />
-        <string id="player_settlement_n_19" text="Speed at which settlements will visually cycle during placement while holding 'Shift' and a cycle key, or speed at which settlements will scale while holding 'Ctrl' and a scale key. \nCycle visually between options by holding 'Shift' and using cycle keys. \nScale by holding 'Ctrl' and using scale keys. \nDefault cycle and scale keys are 'Q' and 'E', unless remapped.  [ Default: 50% ]" />
-        <string id="player_settlement_n_20" text="Settlement Cycle Speed" />
+        <string id="player_settlement_local_n_19" text="Speed at which settlements will visually cycle during placement while holding 'Shift' and a cycle key, or speed at which settlements will scale while holding 'Ctrl' and a scale key. \nCycle visually between options by holding 'Shift' and using cycle keys. \nScale by holding 'Ctrl' and using scale keys. \nDefault cycle and scale keys are 'Q' and 'E', unless remapped.  [ Default: 50% ]" />
+        <string id="player_settlement_local_n_20" text="Settlement Cycle Speed" />
         <string id="player_settlement_n_21" text="Enables Player Settlement mod and adds the option map screen.  [ Default: ON ]" />
         <string id="player_settlement_n_22" text="Requires clan to be specified tier before being allowed to create a settlement.  [ Default: ON ]" />
         <string id="player_settlement_n_23" text="Require Clan Tier" />
         <string id="player_settlement_n_24" text="Specified tier required before being allowed to create a settlement.  [ Default: 4 ]" />
         <string id="player_settlement_n_25" text="Required Clan Tier" />
         <string id="player_settlement_n_26" text="Requires a specified cost in local currency to build new town.  [ Default: ON ]" />
-        <string id="player_settlement_n_27" text="Require Town Cost" />
+        <string id="player_settlement_local_n_27" text="Require Town Cost" />
         <string id="player_settlement_n_28" text="Specified cost in local currency to build new town.  [ Default: 10 000 ]" />
         <string id="player_settlement_n_29" text="Required Town Cost" />
         <string id="player_settlement_n_30" text="Skip required build duration and instantly completes town construction.  [ Default: OFF ]" />
@@ -39,7 +39,7 @@
         <string id="player_settlement_n_34" text="Will use the player culture for the town. By default when this is OFF, the town culture can be chosen.  [ Default: OFF ]" />
         <string id="player_settlement_n_35" text="Use Player Culture" />
         <string id="player_settlement_n_36" text="Requires a specified cost in local currency to build new village.  [ Default: ON ]" />
-        <string id="player_settlement_n_37" text="Require Village Cost" />
+        <string id="player_settlement_local_n_37" text="Require Village Cost" />
         <string id="player_settlement_n_38" text="Specified cost in local currency to build new village.  [ Default: 3 000 ]" />
         <string id="player_settlement_n_39" text="Required Village Cost" />
         <string id="player_settlement_n_40" text="Will automatically determine the type of village, which determines its primary product. By default when this is OFF, the type can be chosen.  [ Default: OFF ]" />
@@ -47,7 +47,7 @@
         <string id="player_settlement_n_42" text="Will automatically determine the bound town/castle for the village. By default when this is OFF, the bound settlement can be chosen.  [ Default: OFF ]" />
         <string id="player_settlement_n_43" text="Auto Determine Village Bound Settlement" />
         <string id="player_settlement_n_44" text="Requires a specified cost in local currency to build new castle.  [ Default: ON ]" />
-        <string id="player_settlement_n_45" text="Require Castle Cost" />
+        <string id="player_settlement_local_n_45" text="Require Castle Cost" />
         <string id="player_settlement_n_46" text="Specified cost in local currency to build new castle.  [ Default: 7 500 ]" />
         <string id="player_settlement_n_47" text="Required Castle Cost" />
         <string id="player_settlement_n_48" text="Maximum number of player built towns allowed. At least one town is required.  [ Default: 10 ]" />
@@ -56,7 +56,7 @@
         <string id="player_settlement_n_51" text="Maximum Allowed Villages Per Town" />
         <string id="player_settlement_n_52" text="Maximum number of player built castles allowed. At least one town is required first.  [ Default: 15 ]" />
         <string id="player_settlement_n_53" text="Maximum Allowed Castles" />
-        <string id="player_settlement_n_54" text="Maximum number of player built villages per castle allowed.  [ Default: 4 ]" />
+        <string id="player_settlement_local_n_54" text="Maximum number of player built villages per castle allowed.  [ Default: 4 ]" />
         <string id="player_settlement_n_55" text="Maximum Allowed Villages Per Castle" />
         <string id="player_settlement_n_56" text="Will require in progress construction to finish before being allowed to build next settlement. By default when this is OFF, multiple settlement construction can be done at once.  [ Default: OFF ]" />
         <string id="player_settlement_n_57" text="Single Construction At a Time" />
@@ -64,8 +64,8 @@
         <string id="player_settlement_n_59" text="Add Initial Garrison" />
         <string id="player_settlement_n_60" text="Will add initial militia for new settlements.  [ Default: ON ]" />
         <string id="player_settlement_n_61" text="Add Initial Militia" />
-        <string id="player_settlement_n_62" text="Will add initial notables for new towns and villages.  [ Default: ON ]" />
-        <string id="player_settlement_n_63" text="Add Initial Notables" />
+        <string id="player_settlement_local_n_62" text="Will add initial notables for new towns and villages.  [ Default: ON ]" />
+        <string id="player_settlement_local_n_63" text="Add Initial Notables" />
         <string id="player_settlement_n_64" text="Enabled" />
         <string id="player_settlement_n_65" text="Player Settlements" />
         <string id="player_settlement_n_66" text="Saves" />
@@ -75,12 +75,12 @@
         <string id="player_settlement_n_70" text="Settlement Placement" />
       
         <!-- V6 Settings -->
-        <string id="player_settlement_n_71" text="Will disable automatic hints shown during settlement placement. Hints can still be shown by pressing the help key, by default 'F1' unless remapped.  [ Default: OFF ]" />
+        <string id="player_settlement_local_n_71" text="Start with the placement controls folded. The help key expands them. If the panel is unavailable, the help key still shows a hint. [Default: OFF]" />
         <string id="player_settlement_n_72" text="Disable Automatic Hints" />
 
         <!-- Keybindings -->
         <string id="player_settlement_n_73" text="Show Help" />
-        <string id="player_settlement_n_74" text="During player settlement placement when building, will show contextual help info." />
+        <string id="player_settlement_local_n_74" text="Folds or expands placement controls. If the panel is unavailable, shows a hint." />
         <string id="player_settlement_n_75" text="Cycle Mode" />
         <string id="player_settlement_n_76" text="During player settlement placement when building, will switch to cycle mode when held." />
         <string id="player_settlement_n_77" text="Rotation Mode" />
@@ -115,39 +115,52 @@
         <string id="player_settlement_n_106" text="During player settlement placement when building, will rotate the model backwards." />
         <string id="player_settlement_n_107" text="Rotate Forward" />
         <string id="player_settlement_n_108" text="During player settlement placement when building, will rotate the model forwards." />
-        <string id="player_settlement_n_109" text="Alternate Rotation Axis" />
+        <string id="player_settlement_local_n_109" text="Alternate Rotation Axis" />
         <string id="player_settlement_n_110" text="During player settlement placement when building, will switch to alternate rotation mode when held together with the 'Rotation Modifier'. This changes the axis of rotation when using forwards and backwards rotation keys." />
 
         <string id="player_settlement_n_111" text="Specified days before castle is done being built.  [ Default: 7 ]" />
         <string id="player_settlement_n_112" text="Specified days before village is done being built.  [ Default: 3 ]" />
-        <string id="player_settlement_n_113" text="Build Duration Days (Town)" />
-        <string id="player_settlement_n_114" text="Build Duration Days (Castle)" />
-        <string id="player_settlement_n_115" text="Build Duration Days (Village)" />
+        <string id="player_settlement_local_n_113" text="Build Duration Days (Town)" />
+        <string id="player_settlement_local_n_114" text="Build Duration Days (Castle)" />
+        <string id="player_settlement_local_n_115" text="Build Duration Days (Village)" />
         <string id="player_settlement_n_116" text="Hint Duration" />
-        <string id="player_settlement_n_117" text="Duration to display hints (in seconds). This is in addition to the base time that the game applies by default. [ Default: 3 ]" />
-        <string id="player_settlement_n_118" text="Specified days before town is done being rebuilt.  [ Default: 5 ]" />
-        <string id="player_settlement_n_119" text="Specified days before castle is done being rebuilt.  [ Default: 4 ]" />
-        <string id="player_settlement_n_120" text="Specified days before village is done being rebuilt.  [ Default: 2 ]" />
-        <string id="player_settlement_n_121" text="Rebuild Duration Days (Town)" />
-        <string id="player_settlement_n_122" text="Rebuild Duration Days (Castle)" />
-        <string id="player_settlement_n_123" text="Rebuild Duration Days (Village)" />
-        <string id="player_settlement_n_124" text="Specified cost in local currency to rebuild a town.  [ Default: 5 000 ]" />
-        <string id="player_settlement_n_125" text="Required Town Rebuild Cost" />
-        <string id="player_settlement_n_126" text="Specified cost in local currency to rebuild a village.  [ Default: 1 000 ]" />
-        <string id="player_settlement_n_127" text="Required Village Rebuild Cost" />
-        <string id="player_settlement_n_128" text="Specified cost in local currency to rebuild a castle.  [ Default: 3 500 ]" />
-        <string id="player_settlement_n_129" text="Required Castle Rebuild Cost" />
+        <string id="player_settlement_local_n_117" text="Additional display time for the popup when the placement panel is unavailable. [Default: 3 seconds]" />
+        <string id="player_settlement_local_n_118" text="Specified days before town is done being rebuilt.  [ Default: 5 ]" />
+        <string id="player_settlement_local_n_119" text="Specified days before castle is done being rebuilt.  [ Default: 4 ]" />
+        <string id="player_settlement_local_n_120" text="Specified days before village is done being rebuilt.  [ Default: 2 ]" />
+        <string id="player_settlement_local_n_121" text="Rebuild Duration Days (Town)" />
+        <string id="player_settlement_local_n_122" text="Rebuild Duration Days (Castle)" />
+        <string id="player_settlement_local_n_123" text="Rebuild Duration Days (Village)" />
+        <string id="player_settlement_local_n_124" text="Specified cost in local currency to rebuild a town.  [ Default: 5 000 ]" />
+        <string id="player_settlement_local_n_125" text="Required Town Rebuild Cost" />
+        <string id="player_settlement_local_n_126" text="Specified cost in local currency to rebuild a village.  [ Default: 1 000 ]" />
+        <string id="player_settlement_local_n_127" text="Required Village Rebuild Cost" />
+        <string id="player_settlement_local_n_128" text="Specified cost in local currency to rebuild a castle.  [ Default: 3 500 ]" />
+        <string id="player_settlement_local_n_129" text="Required Castle Rebuild Cost" />
 
         <string id="player_settlement_n_130" text="Player Settlements: Deep Edit Mode" />
         <string id="player_settlement_n_131" text="Delete Selection" />
         <string id="player_settlement_n_132" text="During player settlement placement when building in deep edit mode, will delete the selected model." />
         <string id="player_settlement_n_133" text="Un-Delete Mode" />
-        <string id="player_settlement_n_134" text="During player settlement placement when building in deep edit mode, when held, the 'Delete Selection' button will instead undo the previous delete." />
+        <string id="player_settlement_local_n_134" text="During player settlement placement when building in deep edit mode, when held, the 'Delete Selection' button will instead undo the previous delete." />
       
       
         <!-- Temp save support -->
       <string id="player_settlement_n_135" text="Create a new save when building. By default, a temporary save will be made, or if the below is disabled, the current active save will be overwritten instead.  [ Default: OFF ]" />
       <string id="player_settlement_n_136" text="Make a temporary save and remove after load. When disabled, will overwrite the current save unless the above is enabled.  [ Default: ON ]" />
       <string id="player_settlement_n_137" text="Use a temporary save for build and load" />
+        <string id="player_settlement_panel_port" text="Port Position" />
+        <string id="player_settlement_panel_gate" text="Gate Position" />
+        <string id="player_settlement_panel_deep" text="Deep Edit" />
+        <string id="player_settlement_panel_place" text="Settlement Placement" />
+        <string id="player_settlement_panel_fold" text="{KEY} to fold" />
+        <string id="player_settlement_panel_show" text="{KEY} to show controls" />
+        <string id="player_settlement_panel_help_place" text="{ESC_KEY} — Cancel&#10;WASD — Move camera   ·   Q/E — Rotate&#10;{DEEP_EDIT_KEY} — Deep edit&#10;{CYCLE_MODIFIER_KEY} + {CYCLE_BACK_KEY}/{CYCLE_NEXT_KEY} — Switch model&#10;{ROTATE_MODIFIER_KEY} + {ROTATE_BACK_KEY}/{ROTATE_NEXT_KEY} — Rotate&#10;{ROTATE_MODIFIER_KEY} + {ROTATE_FORWARD_KEY}/{ROTATE_BACKWARD_KEY} — Tilt&#10;{ROTATE_MODIFIER_KEY} + {ROTATE_MODIFIER_ALTERNATE} + {ROTATE_FORWARD_KEY}/{ROTATE_BACKWARD_KEY} — Other axis&#10;{SCALE_MODIFIER_KEY} + {SCALE_BACK_KEY}/{SCALE_NEXT_KEY} — Scale&#10;{CYCLE_MODIFIER_KEY} + {MOVE_UP_KEY}/{MOVE_DOWN_KEY} — Raise/lower&#10;&#10;{MOUSE_CLICK} — Confirm&#10;Alt+{RIGHT_MOUSE} — Rotate&#10;Ctrl+wheel up/down — Next/previous model&#10;Ctrl+{RIGHT_MOUSE} — Tilt on both axes&#10;Shift+{RIGHT_MOUSE} — Scale&#10;Ctrl+Shift+{RIGHT_MOUSE} — Raise/lower" />
+        <string id="player_settlement_panel_help_deep" text="{APPLY_KEY} — Apply   ·   {ESC_KEY} — Cancel&#10;WASD — Move camera   ·   Q/E — Rotate&#10;{DEEP_EDIT_KEY} — Return to placement&#10;{CYCLE_MODIFIER_KEY} + {CYCLE_BACK_KEY}/{CYCLE_NEXT_KEY} — Select part&#10;{ROTATE_MODIFIER_KEY} + {ROTATE_BACK_KEY}/{ROTATE_NEXT_KEY} — Rotate&#10;{ROTATE_MODIFIER_KEY} + {ROTATE_FORWARD_KEY}/{ROTATE_BACKWARD_KEY} — Tilt&#10;{ROTATE_MODIFIER_KEY} + {ROTATE_MODIFIER_ALTERNATE} + {ROTATE_FORWARD_KEY}/{ROTATE_BACKWARD_KEY} — Other axis&#10;{SCALE_MODIFIER_KEY} + {SCALE_BACK_KEY}/{SCALE_NEXT_KEY} — Scale&#10;{CYCLE_MODIFIER_KEY} + {MOVE_UP_KEY}/{MOVE_DOWN_KEY} — Raise/lower&#10;{DELETE_KEY} — Delete selected part&#10;{UNDELETE_MODIFIER_KEY} + {DELETE_KEY} — Undo deletion&#10;&#10;Ctrl+{MOUSE_CLICK} — Select part under cursor&#10;{ROTATE_MODIFIER_KEY} + {MOUSE_CLICK} — Move part&#10;Alt+{RIGHT_MOUSE} — Rotate&#10;Ctrl+{RIGHT_MOUSE} — Tilt on both axes&#10;Ctrl+wheel up/down — Next/previous part&#10;Shift+{RIGHT_MOUSE} — Scale&#10;Ctrl+Shift+{RIGHT_MOUSE} — Raise/lower" />
+        <string id="player_settlement_panel_help_gate" text="{ESC_KEY} — Return to settlement placement&#10;WASD — Move camera   ·   Q/E — Rotate&#10;&#10;{MOUSE_CLICK} — Set gate position" />
+        <string id="player_settlement_panel_help_port" text="{ESC_KEY} — Return to the previous step&#10;WASD — Move camera   ·   Q/E — Rotate&#10;&#10;{MOUSE_CLICK} — Set port position" />
+        <string id="player_settlement_panel_lmb" text="LMB" />
+        <string id="player_settlement_panel_rmb" text="RMB" />
+        <string id="player_settlement_panel_mmb" text="MMB" />
     </strings>
 </base>

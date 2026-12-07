@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='utf-8'?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+    <tags>
+        <tag language="Русский" />
+    </tags>
+    <strings>
+        <string id="player_settlement_01" text="Собственное поселение" />
+        <string id="player_settlement_02" text="Основать собственное поселение" />
+        <string id="player_settlement_03" text="Как вы хотите назвать своё поселение?" />
+        <string id="player_settlement_04" text="Основать город" />
+        <string id="player_settlement_05" text="Вы уверены, что хотите основать город здесь?" />
+        <string id="player_settlement_06" text="Это поселение ещё строится." />
+        <string id="player_settlement_07" text="Строительство города {TOWN} завершено!" />
+        <string id="player_settlement_08" text="Город игрока был создан в более позднем сохранении. Старые сохранения не поддерживаются: возможны повреждение данных и появление «призрачного» города." />
+        <string id="player_settlement_local_09" text="Выбор культуры города" />
+        <string id="player_settlement_local_10" text="Выберите культуру города {TOWN}." />
+        <string id="player_settlement_local_11" text="Выбор культуры деревни" />
+        <string id="player_settlement_local_12" text="Выберите культуру деревни {VILLAGE}." />
+        <string id="player_settlement_13" text="Основать деревню" />
+        <string id="player_settlement_14" text="Вы уверены, что хотите основать деревню здесь?" />
+        <string id="player_settlement_15" text="Выберите тип деревни" />
+        <string id="player_settlement_16" text="Выберите основной продукт деревни {VILLAGE}" />
+        <string id="player_settlement_17" text="Не удалось сохранить данные поселения!" />
+        <string id="player_settlement_local_18" text="Вы уверены, что хотите построить здесь замок?" />
+        <string id="player_settlement_19" text="Построить замок" />
+        <string id="player_settlement_local_20" text="Выбор культуры замка" />
+        <string id="player_settlement_local_21" text="Выберите культуру замка {CASTLE}." />
+        <string id="player_settlement_22" text="Выберите поселение, к которому относится деревня" />
+        <string id="player_settlement_23" text="Выберите поселение, к которому будет относиться эта деревня" />
+        <string id="player_settlement_local_24" text="Поселение {SETTLEMENT_NAME} было основано {BUILD_TIME}. Основатель — {HERO_NAME}, {FACTION_TERM}." />
+        <string id="player_settlement_local_25" text="Давай обсудим, где можно построить поселение." />
+        <string id="player_settlement_26" text="Нам стоит основать город." />
+        <string id="player_settlement_27" text="Нам стоит основать деревню." />
+        <string id="player_settlement_28" text="Нам стоит построить замок." />
+        <string id="player_settlement_29" text="Неважно." />
+        <string id="player_settlement_30" text="Повреждённый шаблон" />
+        <string id="player_settlement_31" text="Player Settlements обнаружил повреждённый шаблон. &#10;Сделайте снимок экрана и сообщите об этой проблеме, приложив файл журнала по пути «{LOG_PATH}». &#10;{ERROR_DETAIL}&#10;&#10;Сейчас игра создаст аварийное сохранение, чтобы избежать сбоя. Настоятельно рекомендуется закрыть приложение перед загрузкой сохранения." />
+        <string id="player_settlement_32" text="Закрыть игру" />
+        <string id="player_settlement_33" text="Попытаться восстановить" />
+        <string id="player_settlement_36" text="Выберите место для ворот.&#10;{MOUSE_CLICK} — подтвердить. {ESC_KEY} — вернуться к размещению поселения.&#10;{HELP_KEY} — справка." />
+        <string id="player_settlement_37" text="Выберите своё поселение. &#10;Нажмите {HELP_KEY}, чтобы открыть справку. &#10;Щёлкните {MOUSE_CLICK} в любом месте, чтобы применить, или нажмите {ESC_KEY}, чтобы отменить.  &#10;Используйте {DEEP_EDIT_KEY}, чтобы переключиться в режим глубокой правки. &#10;Используйте {CYCLE_MODIFIER_KEY} и {CYCLE_BACK_KEY} / {CYCLE_NEXT_KEY}, чтобы менять визуальные варианты.&#10;Используйте {ROTATE_MODIFIER_KEY} и {ROTATE_BACK_KEY} / {ROTATE_NEXT_KEY}, чтобы менять поворот. &#10;Используйте {ROTATE_MODIFIER_KEY} и {ROTATE_FORWARD_KEY} / {ROTATE_BACKWARD_KEY}, чтобы менять наклон вперёд/назад. &#10;Используйте {ROTATE_MODIFIER_KEY} + {ROTATE_MODIFIER_ALTERNATE} и {ROTATE_FORWARD_KEY} / {ROTATE_BACKWARD_KEY}, чтобы менять ось вращения. &#10;Используйте {SCALE_MODIFIER_KEY} и {SCALE_BACK_KEY} / {SCALE_NEXT_KEY}, чтобы менять масштаб. &#10;Используйте {CYCLE_MODIFIER_KEY} и {MOVE_UP_KEY} / {MOVE_DOWN_KEY}, чтобы перемещать объект вверх или вниз." />
+        <string id="player_settlement_38" text="Нажмите {HELP_KEY}, чтобы открыть справку. &#10;Нажмите {APPLY_KEY}, чтобы применить, или {ESC_KEY}, чтобы отменить.  &#10;Используйте {DEEP_EDIT_KEY}, чтобы переключиться из режима глубокой правки в режим размещения. &#10;Используйте {CYCLE_MODIFIER_KEY} и {CYCLE_BACK_KEY} / {CYCLE_NEXT_KEY}, чтобы менять выбранную подмодель.&#10;Используйте {ROTATE_MODIFIER_KEY} и {MOUSE_CLICK}, чтобы изменить положение. &#10;Используйте {ROTATE_MODIFIER_KEY} и {ROTATE_BACK_KEY} / {ROTATE_NEXT_KEY}, чтобы менять поворот. &#10;Используйте {ROTATE_MODIFIER_KEY} и {ROTATE_FORWARD_KEY} / {ROTATE_BACKWARD_KEY}, чтобы менять наклон вперёд/назад. &#10;Используйте {ROTATE_MODIFIER_KEY} + {ROTATE_MODIFIER_ALTERNATE} и {ROTATE_FORWARD_KEY} / {ROTATE_BACKWARD_KEY}, чтобы менять ось вращения. &#10;Используйте {SCALE_MODIFIER_KEY} и {SCALE_BACK_KEY} / {SCALE_NEXT_KEY}, чтобы менять масштаб. &#10;Используйте {CYCLE_MODIFIER_KEY} и {MOVE_UP_KEY} / {MOVE_DOWN_KEY}, чтобы перемещать объект вверх или вниз. &#10;Используйте {DELETE_KEY}, чтобы удалить выбранный объект. &#10;Используйте {UNDELETE_MODIFIER_KEY} и {DELETE_KEY}, чтобы отменить последнее удаление." />
+        <string id="player_settlement_local_39" text="Перестроить поселение игрока" />
+        <string id="player_settlement_local_40" text="Нам стоит перестроить это поселение." />
+        <string id="player_settlement_local_41" text="Перестроить поселение" />
+        <string id="player_settlement_local_42" text="Перестроить {SETTLEMENT}" />
+        <string id="player_settlement_43" text="Выберите место для порта.&#10;{MOUSE_CLICK} — подтвердить. {ESC_KEY} — вернуться на предыдущий шаг.&#10;{HELP_KEY} — справка." />
+        <string id="player_settlement_44" text="Построить порт" />
+        <string id="player_settlement_45" text="Хотите построить порт в этом поселении?" />
+    </strings>
+</base>

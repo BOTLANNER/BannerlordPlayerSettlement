@@ -1,0 +1,157 @@
+<?xml version='1.0' encoding='utf-8'?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+    <tags>
+        <tag language="Русский" />
+    </tags>
+    <strings>
+        <string id="player_settlement_n_01" text="Собственное поселение" />
+        <string id="player_settlement_local_n_02" text=" (авто)" />
+        <string id="player_settlement_n_03" text="Создавать новое сохранение при строительстве. Иначе будет перезаписано текущее сохранение.  [ По умолчанию: ВЫКЛ. ]" />
+        <string id="player_settlement_n_04" text="Создавать новое сохранение при строительстве" />
+        <string id="player_settlement_local_n_05" text="Скрывает панель, пока нельзя начать хотя бы одну постройку.&#10;В диалоге видны только доступные варианты. На панели подсказки объясняют, почему другие варианты недоступны. [По умолчанию: выкл.]" />
+        <string id="player_settlement_local_n_06" text="Скрывать до выполнения требований" />
+        <string id="player_settlement_n_07" text="Всегда скрывает панель строительства. Начать строительство можно только в разговоре со спутником, если эта возможность включена.  [ По умолчанию: ВЫКЛ. ]" />
+        <string id="player_settlement_n_08" text="Режим погружения" />
+        <string id="player_settlement_n_09" text="Убирает варианты строительства из диалога. Начать строительство можно только через панель, если она включена.  [ По умолчанию: ВЫКЛ. ]" />
+        <string id="player_settlement_n_10" text="Без вариантов диалога" />
+        <string id="player_settlement_n_11" text="Позволяет выбрать положение и поворот поселения. Если отключено, используется текущее положение отряда игрока.  [ По умолчанию: ВКЛ. ]" />
+        <string id="player_settlement_n_12" text="Разрешить выбор места поселения" />
+        <string id="player_settlement_n_13" text="Скорость вращения поселения мышью при удержании Alt. [По умолчанию: 50 %]" />
+        <string id="player_settlement_n_14" text="Скорость поворота мышью" />
+        <string id="player_settlement_n_15" text="Скорость вращения поселения клавишами при удержании Alt. По умолчанию используются Q и E. [По умолчанию: 100 %]" />
+        <string id="player_settlement_n_16" text="Скорость поворота клавишами" />
+        <string id="player_settlement_local_n_17" text="Ограничивает варианты поселения только выбранной культурой. &#10;В противном случае будут доступны варианты всех культур. &#10;Переключайте варианты визуально, удерживая «Shift» и используя клавиши переключения. &#10;Стандартные клавиши переключения — «Q» и «E», если они не были переназначены.  [ По умолчанию: ВКЛ. ]" />
+        <string id="player_settlement_n_18" text="Только выбранная культура" />
+        <string id="player_settlement_local_n_19" text="Скорость визуального переключения вариантов поселения во время размещения при удержании «Shift» и клавиши переключения либо скорость изменения масштаба при удержании «Ctrl» и клавиши масштаба. &#10;Переключайте варианты, удерживая «Shift» и используя клавиши переключения. &#10;Изменяйте масштаб, удерживая «Ctrl» и используя клавиши масштаба. &#10;Стандартные клавиши переключения и масштаба — «Q» и «E», если они не были переназначены.  [ По умолчанию: 50% ]" />
+        <string id="player_settlement_local_n_20" text="Скорость переключения вариантов поселения" />
+        <string id="player_settlement_n_21" text="Включает мод «Собственное поселение» и добавляет его параметры на экран карты.  [ По умолчанию: ВКЛ. ]" />
+        <string id="player_settlement_n_22" text="Для основания поселения требуется клан заданного уровня.  [ По умолчанию: ВКЛ. ]" />
+        <string id="player_settlement_n_23" text="Требовать уровень клана" />
+        <string id="player_settlement_n_24" text="Уровень клана, необходимый для основания поселения.  [ По умолчанию: 4 ]" />
+        <string id="player_settlement_n_25" text="Необходимый уровень клана" />
+        <string id="player_settlement_n_26" text="За основание нового города взимается указанная плата в местной валюте.  [ По умолчанию: ВКЛ. ]" />
+        <string id="player_settlement_local_n_27" text="Платное строительство города" />
+        <string id="player_settlement_n_28" text="Стоимость основания нового города в местной валюте.  [ По умолчанию: 10 000 ]" />
+        <string id="player_settlement_n_29" text="Стоимость основания города" />
+        <string id="player_settlement_n_30" text="Пропускает время строительства и мгновенно завершает постройку города.  [ По умолчанию: ВЫКЛ. ]" />
+        <string id="player_settlement_n_31" text="Мгновенное строительство" />
+        <string id="player_settlement_n_32" text="Число дней строительства города.  [ По умолчанию: 7 ]" />
+        <string id="player_settlement_n_34" text="Назначает городу культуру игрока. Если отключено, культуру города можно выбрать.  [ По умолчанию: ВЫКЛ. ]" />
+        <string id="player_settlement_n_35" text="Использовать культуру игрока" />
+        <string id="player_settlement_n_36" text="За основание новой деревни взимается указанная плата в местной валюте.  [ По умолчанию: ВКЛ. ]" />
+        <string id="player_settlement_local_n_37" text="Платное строительство деревни" />
+        <string id="player_settlement_n_38" text="Стоимость основания новой деревни в местной валюте.  [ По умолчанию: 3 000 ]" />
+        <string id="player_settlement_n_39" text="Стоимость основания деревни" />
+        <string id="player_settlement_n_40" text="Автоматически определяет тип деревни и её основной продукт. Если отключено, тип можно выбрать.  [ По умолчанию: ВЫКЛ. ]" />
+        <string id="player_settlement_n_41" text="Автоматически выбирать тип деревни" />
+        <string id="player_settlement_n_42" text="Автоматически определяет город или замок, к которому относится деревня. Если отключено, поселение можно выбрать.  [ По умолчанию: ВЫКЛ. ]" />
+        <string id="player_settlement_n_43" text="Автоматически выбирать поселение для деревни" />
+        <string id="player_settlement_n_44" text="За строительство нового замка взимается указанная плата в местной валюте.  [ По умолчанию: ВКЛ. ]" />
+        <string id="player_settlement_local_n_45" text="Платное строительство замка" />
+        <string id="player_settlement_n_46" text="Стоимость строительства нового замка в местной валюте.  [ По умолчанию: 7 500 ]" />
+        <string id="player_settlement_n_47" text="Стоимость строительства замка" />
+        <string id="player_settlement_n_48" text="Максимальное число городов, построенных игроком. Требуется хотя бы один город.  [ По умолчанию: 10 ]" />
+        <string id="player_settlement_n_49" text="Максимум городов" />
+        <string id="player_settlement_n_50" text="Максимальное число деревень игрока на один город.  [ По умолчанию: 5 ]" />
+        <string id="player_settlement_n_51" text="Максимум деревень на город" />
+        <string id="player_settlement_n_52" text="Максимальное число замков, построенных игроком. Сначала нужен хотя бы один город.  [ По умолчанию: 15 ]" />
+        <string id="player_settlement_n_53" text="Максимум замков" />
+        <string id="player_settlement_local_n_54" text="Максимальное число деревень на один замок. [По умолчанию: 4]" />
+        <string id="player_settlement_n_55" text="Максимум деревень на замок" />
+        <string id="player_settlement_n_56" text="Требовать завершения текущего строительства перед основанием следующего поселения. Если выключено, можно строить несколько поселений одновременно. [По умолчанию: выкл.]" />
+        <string id="player_settlement_n_57" text="Строить только одно поселение за раз" />
+        <string id="player_settlement_n_58" text="Добавляет начальный гарнизон в новые города и замки.  [ По умолчанию: ВКЛ. ]" />
+        <string id="player_settlement_n_59" text="Создавать начальный гарнизон" />
+        <string id="player_settlement_n_60" text="Добавляет начальное ополчение в новые поселения.  [ По умолчанию: ВКЛ. ]" />
+        <string id="player_settlement_n_61" text="Создавать начальное ополчение" />
+        <string id="player_settlement_local_n_62" text="Добавляет известных людей в новые города и деревни. [По умолчанию: вкл.]" />
+        <string id="player_settlement_local_n_63" text="Добавлять известных людей" />
+        <string id="player_settlement_n_64" text="Вкл." />
+        <string id="player_settlement_n_65" text="Собственные поселения" />
+        <string id="player_settlement_n_66" text="Сохранения" />
+        <string id="player_settlement_n_67" text="Пользовательский интерфейс" />
+        <string id="player_settlement_n_68" text="Разрешить выбирать положение ворот поселения. Если выключено, вход находится в центре. [По умолчанию: вкл.]" />
+        <string id="player_settlement_n_69" text="Разрешить выбор положения ворот" />
+        <string id="player_settlement_n_70" text="Размещение поселения" />
+        <string id="player_settlement_local_n_71" text="Панель управления при размещении сначала будет свёрнута. Клавиша справки разворачивает её. Если панель недоступна, подсказки показываются только по этой клавише. [По умолчанию: выкл.]" />
+        <string id="player_settlement_n_72" text="Отключить автоматические подсказки" />
+        <string id="player_settlement_n_73" text="Показать справку" />
+        <string id="player_settlement_local_n_74" text="Сворачивает и разворачивает панель управления. Если панель недоступна, показывает подсказку." />
+        <string id="player_settlement_n_75" text="Режим переключения" />
+        <string id="player_settlement_n_76" text="При удержании переключает размещение поселения в режим смены моделей." />
+        <string id="player_settlement_n_77" text="Режим поворота" />
+        <string id="player_settlement_n_78" text="При удержании переключает размещение поселения в режим поворота." />
+        <string id="player_settlement_n_79" text="Режим масштабирования" />
+        <string id="player_settlement_n_80" text="При удержании переключает размещение поселения в режим масштабирования." />
+        <string id="player_settlement_n_81" text="Переключить глубокую правку" />
+        <string id="player_settlement_n_82" text="Переключает режимы размещения и глубокой правки поселения." />
+        <string id="player_settlement_n_83" text="Завершить глубокую правку" />
+        <string id="player_settlement_n_84" text="Заканчивает глубокую правку и переводит к выбору ворот или к подтверждению строительства." />
+        <string id="player_settlement_n_85" text="Собственные поселения" />
+        <string id="player_settlement_n_86" text="Собственные поселения: переключение моделей" />
+        <string id="player_settlement_n_87" text="Предыдущая модель" />
+        <string id="player_settlement_n_88" text="При размещении поселения переключает на предыдущую модель, а в режиме глубокой правки — на предыдущую часть модели." />
+        <string id="player_settlement_n_89" text="Следующая модель" />
+        <string id="player_settlement_n_90" text="При размещении поселения переключает на следующую модель, а в режиме глубокой правки — на следующую часть модели." />
+        <string id="player_settlement_n_91" text="Переместить вниз" />
+        <string id="player_settlement_n_92" text="При размещении поселения перемещает выбранный объект вниз." />
+        <string id="player_settlement_n_93" text="Переместить вверх" />
+        <string id="player_settlement_n_94" text="При размещении поселения перемещает выбранный объект вверх." />
+        <string id="player_settlement_n_95" text="Собственные поселения: режим масштабирования" />
+        <string id="player_settlement_n_96" text="Уменьшить" />
+        <string id="player_settlement_n_97" text="При размещении поселения уменьшает модель." />
+        <string id="player_settlement_n_98" text="Увеличить" />
+        <string id="player_settlement_n_99" text="При размещении поселения увеличивает модель." />
+        <string id="player_settlement_n_100" text="Собственные поселения: режим поворота" />
+        <string id="player_settlement_n_101" text="Повернуть влево" />
+        <string id="player_settlement_n_102" text="При размещении поселения поворачивает модель влево." />
+        <string id="player_settlement_n_103" text="Повернуть вправо" />
+        <string id="player_settlement_n_104" text="При размещении поселения поворачивает модель вправо." />
+        <string id="player_settlement_n_105" text="Повернуть назад" />
+        <string id="player_settlement_n_106" text="При размещении поселения поворачивает модель назад." />
+        <string id="player_settlement_n_107" text="Повернуть вперёд" />
+        <string id="player_settlement_n_108" text="При размещении поселения поворачивает модель вперёд." />
+        <string id="player_settlement_local_n_109" text="Альтернативная ось вращения" />
+        <string id="player_settlement_n_110" text="Удерживайте вместе с модификатором поворота, чтобы клавиши наклона вперёд и назад вращали модель вокруг другой оси." />
+        <string id="player_settlement_n_111" text="Число дней строительства замка.  [ По умолчанию: 7 ]" />
+        <string id="player_settlement_n_112" text="Число дней строительства деревни.  [ По умолчанию: 3 ]" />
+        <string id="player_settlement_local_n_113" text="Строительство города, дн." />
+        <string id="player_settlement_local_n_114" text="Строительство замка, дн." />
+        <string id="player_settlement_local_n_115" text="Строительство деревни, дн." />
+        <string id="player_settlement_n_116" text="Длительность подсказок" />
+        <string id="player_settlement_local_n_117" text="Дополнительное время показа всплывающей подсказки, если панель управления недоступна. [По умолчанию: 3 с]" />
+        <string id="player_settlement_local_n_118" text="Сколько дней длится перестройка города. [По умолчанию: 5]" />
+        <string id="player_settlement_local_n_119" text="Сколько дней длится перестройка замка. [По умолчанию: 4]" />
+        <string id="player_settlement_local_n_120" text="Сколько дней длится перестройка деревни. [По умолчанию: 2]" />
+        <string id="player_settlement_local_n_121" text="Длительность перестройки в днях (город)" />
+        <string id="player_settlement_local_n_122" text="Длительность перестройки в днях (замок)" />
+        <string id="player_settlement_local_n_123" text="Длительность перестройки в днях (деревня)" />
+        <string id="player_settlement_local_n_124" text="Стоимость перестройки города. [По умолчанию: 5 000]" />
+        <string id="player_settlement_local_n_125" text="Необходимая стоимость перестройки города" />
+        <string id="player_settlement_local_n_126" text="Стоимость перестройки деревни. [По умолчанию: 1 000]" />
+        <string id="player_settlement_local_n_127" text="Необходимая стоимость перестройки деревни" />
+        <string id="player_settlement_local_n_128" text="Стоимость перестройки замка. [По умолчанию: 3 500]" />
+        <string id="player_settlement_local_n_129" text="Необходимая стоимость перестройки замка" />
+        <string id="player_settlement_n_130" text="Собственные поселения: режим глубокой правки" />
+        <string id="player_settlement_n_131" text="Удалить выбранное" />
+        <string id="player_settlement_n_132" text="В режиме глубокой правки удаляет выбранную модель поселения." />
+        <string id="player_settlement_n_133" text="Режим восстановления удалённого" />
+        <string id="player_settlement_local_n_134" text="Удерживайте эту клавишу и нажмите «Удалить выбранное», чтобы отменить последнее удаление." />
+        <string id="player_settlement_n_135" text="Создавать новое сохранение при строительстве. По умолчанию создаётся временное сохранение; если настройка ниже выключена, текущее сохранение будет перезаписано. [По умолчанию: выкл.]" />
+        <string id="player_settlement_n_136" text="Создавать временное сохранение и удалять его после загрузки. Если выключено, текущее сохранение будет перезаписано, если не включена настройка выше. [По умолчанию: вкл.]" />
+        <string id="player_settlement_n_137" text="Использовать временное сохранение при строительстве и загрузке" />
+        <string id="player_settlement_panel_port" text="Положение порта" />
+        <string id="player_settlement_panel_gate" text="Положение ворот" />
+        <string id="player_settlement_panel_deep" text="Глубокая правка" />
+        <string id="player_settlement_panel_place" text="Размещение поселения" />
+        <string id="player_settlement_panel_fold" text="{KEY} — свернуть" />
+        <string id="player_settlement_panel_show" text="{KEY} — показать управление" />
+        <string id="player_settlement_panel_help_place" text="{ESC_KEY} — отменить&#10;WASD — движение камеры   ·   Q/E — поворот&#10;{DEEP_EDIT_KEY} — глубокая правка&#10;{CYCLE_MODIFIER_KEY} + {CYCLE_BACK_KEY}/{CYCLE_NEXT_KEY} — сменить модель&#10;{ROTATE_MODIFIER_KEY} + {ROTATE_BACK_KEY}/{ROTATE_NEXT_KEY} — поворот&#10;{ROTATE_MODIFIER_KEY} + {ROTATE_FORWARD_KEY}/{ROTATE_BACKWARD_KEY} — наклон&#10;{ROTATE_MODIFIER_KEY} + {ROTATE_MODIFIER_ALTERNATE} + {ROTATE_FORWARD_KEY}/{ROTATE_BACKWARD_KEY} — другая ось&#10;{SCALE_MODIFIER_KEY} + {SCALE_BACK_KEY}/{SCALE_NEXT_KEY} — масштаб&#10;{CYCLE_MODIFIER_KEY} + {MOVE_UP_KEY}/{MOVE_DOWN_KEY} — выше/ниже&#10;&#10;{MOUSE_CLICK} — подтвердить&#10;Alt+{RIGHT_MOUSE} — поворот&#10;Ctrl+колёсико вверх/вниз — след./пред. модель&#10;Ctrl+{RIGHT_MOUSE} — наклон по двум осям&#10;Shift+{RIGHT_MOUSE} — масштаб&#10;Ctrl+Shift+{RIGHT_MOUSE} — выше/ниже" />
+        <string id="player_settlement_panel_help_deep" text="{APPLY_KEY} — применить   ·   {ESC_KEY} — отменить&#10;WASD — движение камеры   ·   Q/E — поворот&#10;{DEEP_EDIT_KEY} — вернуться к размещению&#10;{CYCLE_MODIFIER_KEY} + {CYCLE_BACK_KEY}/{CYCLE_NEXT_KEY} — выбрать деталь&#10;{ROTATE_MODIFIER_KEY} + {ROTATE_BACK_KEY}/{ROTATE_NEXT_KEY} — поворот&#10;{ROTATE_MODIFIER_KEY} + {ROTATE_FORWARD_KEY}/{ROTATE_BACKWARD_KEY} — наклон&#10;{ROTATE_MODIFIER_KEY} + {ROTATE_MODIFIER_ALTERNATE} + {ROTATE_FORWARD_KEY}/{ROTATE_BACKWARD_KEY} — другая ось&#10;{SCALE_MODIFIER_KEY} + {SCALE_BACK_KEY}/{SCALE_NEXT_KEY} — масштаб&#10;{CYCLE_MODIFIER_KEY} + {MOVE_UP_KEY}/{MOVE_DOWN_KEY} — выше/ниже&#10;{DELETE_KEY} — удалить выбранную деталь&#10;{UNDELETE_MODIFIER_KEY} + {DELETE_KEY} — отменить удаление&#10;&#10;Ctrl+{MOUSE_CLICK} — выбрать деталь под курсором&#10;{ROTATE_MODIFIER_KEY} + {MOUSE_CLICK} — переместить деталь&#10;Alt+{RIGHT_MOUSE} — поворот&#10;Ctrl+{RIGHT_MOUSE} — наклон по двум осям&#10;Ctrl+колёсико вверх/вниз — след./пред. деталь&#10;Shift+{RIGHT_MOUSE} — масштаб&#10;Ctrl+Shift+{RIGHT_MOUSE} — выше/ниже" />
+        <string id="player_settlement_panel_help_gate" text="{ESC_KEY} — вернуться к размещению&#10;WASD — движение камеры   ·   Q/E — поворот&#10;&#10;{MOUSE_CLICK} — установить ворота" />
+        <string id="player_settlement_panel_help_port" text="{ESC_KEY} — вернуться на предыдущий шаг&#10;WASD — движение камеры   ·   Q/E — поворот&#10;&#10;{MOUSE_CLICK} — установить порт" />
+        <string id="player_settlement_panel_lmb" text="ЛКМ" />
+        <string id="player_settlement_panel_rmb" text="ПКМ" />
+        <string id="player_settlement_panel_mmb" text="СКМ" />
+    </strings>
+</base>

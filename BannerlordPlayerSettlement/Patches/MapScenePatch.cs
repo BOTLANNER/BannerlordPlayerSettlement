@@ -77,7 +77,7 @@ namespace BannerlordPlayerSettlement.Patches
         {
             try
             {
-                GameEntity gameEntity = GameEntity.Instantiate(____scene, prefabId, true);
+                GameEntity? gameEntity = SettlementModelScenes.Create(____scene, prefabId);
                 if (gameEntity != null)
                 {
                     if (entityId != prefabId)

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Reflection;
 
@@ -55,7 +55,7 @@ namespace BannerlordPlayerSettlement.Extensions
                     {
                         if (craftingCampaignBehavior.CraftingOrders[settlement.Town].GetAvailableSlot() > -1)
                         {
-                            craftingCampaignBehavior.CreateTownOrder(mBList.GetRandomElement<Hero>(), i);
+                            craftingCampaignBehavior.CreateTownOrder(town, mBList.GetRandomElement<Hero>(), i);
                         }
                     }
                 }

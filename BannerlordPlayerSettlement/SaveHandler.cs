@@ -60,7 +60,7 @@ namespace BannerlordPlayerSettlement
             }
             else
             {
-                Campaign.Current.SaveHandler.SaveAs(saveName + new TextObject("{=player_settlement_n_02} (auto)").ToString());
+                Campaign.Current.SaveHandler.SaveAs(saveName + new TextObject("{=player_settlement_local_n_02} (auto)").ToString());
             }
         }
 
@@ -79,7 +79,7 @@ namespace BannerlordPlayerSettlement
             }
             else
             {
-                Campaign.Current.SaveHandler.SaveAs(saveName + new TextObject("{=player_settlement_n_02} (auto)").ToString());
+                Campaign.Current.SaveHandler.SaveAs(saveName + new TextObject("{=player_settlement_local_n_02} (auto)").ToString());
             }
         }
 

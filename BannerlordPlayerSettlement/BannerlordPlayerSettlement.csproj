@@ -1,147 +1,60 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Version>7.5.1</Version>
-    <ModuleName>$(MSBuildProjectName)</ModuleName>
-  </PropertyGroup>
-  
-  <PropertyGroup>
+    <Version>7.6.0</Version>
     <TargetFramework>net472</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
     <Platforms>x64</Platforms>
     <LangVersion>9.0</LangVersion>
-    <!--<Nullable>enable</Nullable>-->
-    <Configurations>Stable_Debug;Stable_Release;Beta_Debug;Beta_Release</Configurations>
-  </PropertyGroup>
-
-  <!-- Versions of Major Dependencies (For Package References & SubModule.xml Substitution) -->
-  <PropertyGroup>
-    <BuildResourcesVersion>1.1.0.129</BuildResourcesVersion>
-    <HarmonyVersion>2.4.2</HarmonyVersion>
-    <MCM_V5>true</MCM_V5>
-  </PropertyGroup>
-  
-  <PropertyGroup>
-    <MCMVersion Condition="$(MCM_V5) == 'true'">5.12.3</MCMVersion>
-  </PropertyGroup>
-
-  <!-- Game Versions for Stable and Beta -->
-  <PropertyGroup>
-    <GameVersion Condition="$(IsStable) == 'true'">1.0.0.3729</GameVersion>
-    <GameVersion Condition="$(IsBeta) == 'true'">1.0.0.3729</GameVersion>
-  </PropertyGroup>
-
-  <!-- Game Folder(s) -->
-  <PropertyGroup>
-    <!--
-    Bannerlord's Root Folder. Leave empty if you want to try autoresolution. Recommended setup is to set, as an
-    environment variable, BANNERLORD_GAME_DIR in the common case that you have only one game folder. If you have
-    separate game folders for the stable and beta versions of the game, likewise set BANNERLORD_STABLE_DIR and
-    BANNERLORD_BETA_DIR.
-    -->
-    <GameFolder Condition="$(IsStable) == 'true'">$(BANNERLORD_STABLE_DIR)</GameFolder>
-    <GameFolder Condition="$(IsBeta) == 'true'">$(BANNERLORD_BETA_DIR)</GameFolder>
-    <GameFolder Condition="$(GameFolder) == ''">$(BANNERLORD_GAME_DIR)</GameFolder>
-  </PropertyGroup>
-
-  <!-- Automatic Game Folder Resolution -->
-  <PropertyGroup>
-    <!--Windows-->
-    <!--Get from Registry (not working with dotnet right now)-->
-    <GameFolder Condition="!Exists($(GameFolder)) AND $(OS) == 'Windows_NT'">$(registry:HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Steam App 261550@InstallLocation)</GameFolder>
-    <!--Set a default value if registry value is missing-->
-    <GameFolder Condition="!Exists($(GameFolder)) AND $(OS) == 'Windows_NT'">C:\Program Files (x86)\Steam\steamapps\common\Mount &amp; Blade II Bannerlord</GameFolder>
-    <!--Unix-->
-    <GameFolder Condition="!Exists($(GameFolder)) AND $(OS) == 'Unix'">~/.steam/root/steamapps/common/Mount &amp; Blade II Bannerlord</GameFolder>
-  </PropertyGroup>
-
-  <!-- STABLE, BETA, and e.g., e156 Constants Defined in Code -->
-  <PropertyGroup>
-    <GameVersionConstant>e$([System.String]::Copy('$(GameVersion)').Replace('.',''))</GameVersionConstant>
-    <MCMUseConstant Condition="$(MCM_V5) == 'true'">MCM_v5</MCMUseConstant>
-    <DefineConstants>$(DefineConstants);$(GameVersionConstant);$(MCMUseConstant)</DefineConstants>
+    <Nullable>annotations</Nullable>
+    <Configurations>Debug;Release;Stable_Debug;Stable_Release;Beta_Debug;Beta_Release</Configurations>
+    <DefineConstants>$(DefineConstants);MCM_v5</DefineConstants>
     <RootNamespace>BannerlordPlayerSettlement</RootNamespace>
     <AssemblyName>PlayerSettlement</AssemblyName>
   </PropertyGroup>
 
-  <!-- Extra Substitution Variables to Use in SubModule.xml -->
-  <ItemGroup>
-    <SubModuleOverrides Include="MCMVersion">
-      <Regex>\$mcmversion\$</Regex>
-      <Replacement>$(MCMVersion)</Replacement>
-    </SubModuleOverrides>
-  </ItemGroup>
-
-  <!-- NuGet References -->
-  <ItemGroup>
-    <PackageReference Include="Bannerlord.BuildResources" Version="$(BuildResourcesVersion)">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-    </PackageReference>
-    <PackageReference Include="Bannerlord.MCM" Version="$(MCMVersion)" />
-    <PackageReference Include="Lib.Harmony" Version="$(HarmonyVersion)" />
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" IncludeAssets="compile" />
-    <!-- Enable NET5 Features on NET472 -->
-    <PackageReference Include="IsExternalInit" Version="1.0.3">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-    </PackageReference>
-    <!--<PackageReference Include="Nullable" Version="1.3.1">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-    </PackageReference>-->
-    <PackageReference Include="System.Numerics.Vectors" Version="4.5.0" />
-  </ItemGroup>
+  <PropertyGroup>
+    <GameFolder Condition="'$(GameFolder)' == '' and $(Configuration.StartsWith('Stable_'))">$(BANNERLORD_STABLE_DIR)</GameFolder>
+    <GameFolder Condition="'$(GameFolder)' == '' and $(Configuration.StartsWith('Beta_'))">$(BANNERLORD_BETA_DIR)</GameFolder>
+    <GameFolder Condition="'$(GameFolder)' == ''">$(BANNERLORD_GAME_DIR)</GameFolder>
+    <GameFolder Condition="'$(GameFolder)' == '' and '$(OS)' == 'Windows_NT'">$(registry:HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Steam App 261550@InstallLocation)</GameFolder>
+    <GameFolder Condition="'$(GameFolder)' == '' and '$(OS)' == 'Windows_NT'">C:\Program Files (x86)\Steam\steamapps\common\Mount &amp; Blade II Bannerlord</GameFolder>
+    <GameBin>$(GameFolder)\bin\Win64_Shipping_Client</GameBin>
+    <ModuleBin>bin\Win64_Shipping_Client</ModuleBin>
+  </PropertyGroup>
 
   <ItemGroup>
-    <!-- Bannerlord Native Assemblies -->
-    <Reference Include="$(GameFolder)\bin\Win64_Shipping_Client\TaleWorlds.*.dll" Exclude="$(GameFolder)\bin\Win64_Shipping_Client\TaleWorlds.Native.dll">
-      <HintPath>%(Identity)</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="$(GameFolder)\bin\Win64_Shipping_Client\Newtonsoft.*.dll">
-      <HintPath>%(Identity)</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <!-- Bannerlord Module Assemblies  -->
-    <Reference Include="$(GameFolder)\Modules\Native\bin\Win64_Shipping_Client\*.dll">
-      <HintPath>%(Identity)</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="$(GameFolder)\Modules\SandBox\bin\Win64_Shipping_Client\*.dll">
-      <HintPath>%(Identity)</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="$(GameFolder)\Modules\SandBoxCore\bin\Win64_Shipping_Client\*.dll">
-      <HintPath>%(Identity)</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="$(GameFolder)\Modules\StoryMode\bin\Win64_Shipping_Client\*.dll">
-      <HintPath>%(Identity)</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="$(GameFolder)\Modules\Bannerlord.UIExtenderEx\bin\Win64_Shipping_Client\*.dll">
-      <HintPath>%(Identity)</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="$(GameFolder)\Modules\Bannerlord.ButterLib\bin\Win64_Shipping_Client\Bannerlord.ButterLib.dll">
-      <HintPath>%(Identity)</HintPath>
-      <Private>False</Private>
-    </Reference>
+    <Reference Include="$(GameBin)\TaleWorlds.*.dll" Exclude="$(GameBin)\TaleWorlds.Native.dll" />
+    <Reference Include="$(GameBin)\Newtonsoft.Json.dll" />
+    <Reference Include="$(GameFolder)\Modules\Native\$(ModuleBin)\*.dll" />
+    <Reference Include="$(GameFolder)\Modules\SandBox\$(ModuleBin)\*.dll" />
+    <Reference Include="$(GameFolder)\Modules\SandBoxCore\$(ModuleBin)\*.dll" />
+    <Reference Include="$(GameFolder)\Modules\StoryMode\$(ModuleBin)\*.dll" />
+    <RequiredModReference Include="$(GameFolder)\Modules\Bannerlord.Harmony\$(ModuleBin)\0Harmony.dll" />
+    <RequiredModReference Include="$(GameFolder)\Modules\Bannerlord.ButterLib\$(ModuleBin)\Bannerlord.ButterLib.dll" />
+    <Reference Include="$(GameFolder)\Modules\Bannerlord.ButterLib\$(ModuleBin)\System.Numerics.Vectors.dll" />
+    <RequiredModReference Include="$(GameFolder)\Modules\Bannerlord.UIExtenderEx\$(ModuleBin)\Bannerlord.UIExtenderEx.dll" />
+    <RequiredModReference Include="$(GameFolder)\Modules\Bannerlord.MBOptionScreen\$(ModuleBin)\MCMv5.dll" />
+    <Reference Include="@(RequiredModReference)" />
+    <Reference Update="@(Reference)" Private="false" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Reference Update="$(GameFolder)\bin\Win64_Shipping_Client\Newtonsoft.Json.dll">
-      <Private>true</Private>
-      <SpecificVersion>false</SpecificVersion>
-    </Reference>
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="_Module\ModuleData\Player_Settlement_Templates_War_Sails\" />
-  </ItemGroup>
-
-  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
-    <Exec Command="xcopy /s /y &quot;$(ProjectDir)_Module\&quot; &quot;$(GameFolder)\Modules\PlayerSettlement\&quot;&#xD;&#xA;xcopy /y &quot;$(TargetDir)*.dll&quot; &quot;$(GameFolder)\Modules\PlayerSettlement\bin\Win64_Shipping_Client\&quot;&#xD;&#xA;xcopy /y &quot;$(TargetDir)*.pdb&quot; &quot;$(GameFolder)\Modules\PlayerSettlement\bin\Win64_Shipping_Client\&quot;&#xD;&#xA;&#xD;&#xA;xcopy /y &quot;$(TargetDir)*.dll&quot; &quot;$(GameFolder)\Modules\PlayerSettlement\bin\Gaming.Desktop.x64_Shipping_Client\&quot;&#xD;&#xA;xcopy /y &quot;$(TargetDir)*.pdb&quot; &quot;$(GameFolder)\Modules\PlayerSettlement\bin\Gaming.Desktop.x64_Shipping_Client\&quot;" />
+  <Target Name="CheckGameReferences" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(GameBin)\TaleWorlds.CampaignSystem.dll')" Text="Set GameFolder or BANNERLORD_GAME_DIR to the Bannerlord 1.5.7 installation." />
+    <Error Condition="!Exists('%(RequiredModReference.Identity)')" Text="Missing required Bannerlord module assembly: %(RequiredModReference.Identity)" />
   </Target>
 
+  <Target Name="StagePlayerSettlement" AfterTargets="Build">
+    <PropertyGroup>
+      <ModuleStage>$(TargetDir)module\PlayerSettlement</ModuleStage>
+    </PropertyGroup>
+    <ItemGroup>
+      <CulturePrefabs Include="_Module\Prefabs\*_default.xml;_Module\Prefabs\*_warsails.xml" />
+      <ModuleFiles Include="_Module\**\*" Exclude="@(CulturePrefabs)" />
+    </ItemGroup>
+    <Exec Command="python -I &quot;$(MSBuildProjectDirectory)\tools\generate_model_scenes.py&quot; &quot;$(MSBuildProjectDirectory)\_Module\Prefabs&quot; &quot;$(ModuleStage)\SceneObj&quot;" />
+    <Delete Files="@(CulturePrefabs->'$(ModuleStage)\Prefabs\%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(ModuleFiles)" DestinationFiles="@(ModuleFiles->'$(ModuleStage)\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModuleStage)\$(ModuleBin)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModuleStage)\bin\Gaming.Desktop.x64_Shipping_Client" SkipUnchangedFiles="true" />
+  </Target>
 </Project>

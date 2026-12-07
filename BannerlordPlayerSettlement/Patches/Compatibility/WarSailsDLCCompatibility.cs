@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -184,7 +184,7 @@ namespace BannerlordPlayerSettlement.Patches.Compatibility
             return true;
         }
 
-        public static Exception FixExceptions(object __exception, ref object __instance)
+        public static Exception FixExceptions(Exception? __exception)
         {
             if (__exception != null)
             {

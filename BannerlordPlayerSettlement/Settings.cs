@@ -1,4 +1,4 @@
-﻿
+
 using MCM.Abstractions.Attributes;
 using MCM.Abstractions.Attributes.v2;
 #if MCM_v5
@@ -30,10 +30,10 @@ namespace BannerlordPlayerSettlement
 
         internal SaveHandler.SaveMechanism SaveMechanism => CreateNewSave ? SaveHandler.SaveMechanism.Auto : UseTempSave ? SaveHandler.SaveMechanism.Temporary : SaveHandler.SaveMechanism.Overwrite;
 
-        private const string HideButtonUntilReady_Hint = @"{=player_settlement_n_05}Always hides the build panel until requirements are met for at least one build option. 
+        private const string HideButtonUntilReady_Hint = @"{=player_settlement_local_n_05}Always hides the build panel until requirements are met for at least one build option.
 When using dialogue options, only available options will show, otherwise the unavailable ones will have hints describing why they are not available.  [ Default: OFF ]";
 
-        [SettingPropertyBool("{=player_settlement_n_06}Always Hide Until Ready", HintText = HideButtonUntilReady_Hint, RequireRestart = false, Order = 0, IsToggle = false)]
+        [SettingPropertyBool("{=player_settlement_local_n_06}Always Hide Until Ready", HintText = HideButtonUntilReady_Hint, RequireRestart = false, Order = 0, IsToggle = false)]
         [SettingPropertyGroup("{=player_settlement_n_67}User Interface", GroupOrder = 1)]
         public bool HideButtonUntilReady { get; set; } = false;
 
@@ -70,7 +70,7 @@ Settlement rotation applies when 'Alt' is held. [ Default: 100% ]";
         [SettingPropertyGroup("{=player_settlement_n_70}Settlement Placement")]
         public float KeyRotationModifier { get; set; } = 1f;
 
-        private const string SelectedCultureOnly_Hint = @"{=player_settlement_n_17}Will limit settlement options to selected culture only. 
+        private const string SelectedCultureOnly_Hint = @"{=player_settlement_local_n_17}Will limit settlement options to selected culture only.
 Otherwise will allow settlement options for all cultures. 
 Cycle visually between options by holding 'Shift' and using cycle keys. 
 Default game cycle keys are 'Q' and 'E', unless remapped.  [ Default: ON ]";
@@ -79,12 +79,12 @@ Default game cycle keys are 'Q' and 'E', unless remapped.  [ Default: ON ]";
         [SettingPropertyGroup("{=player_settlement_n_70}Settlement Placement")]
         public bool SelectedCultureOnly { get; set; } = true;
 
-        private const string CycleSpeed_Hint = @"{=player_settlement_n_19}Speed at which settlements will visually cycle during placement while holding 'Shift' and a cycle key, or speed at which settlements will scale while holding 'Ctrl' and a scale key.
+        private const string CycleSpeed_Hint = @"{=player_settlement_local_n_19}Speed at which settlements will visually cycle during placement while holding 'Shift' and a cycle key, or speed at which settlements will scale while holding 'Ctrl' and a scale key.
 Cycle visually between options by holding 'Shift' and using cycle keys. 
 Scale by holding 'Ctrl' and using scale keys. 
 Default cycle and scale keys are 'Q' and 'E', unless remapped.  [ Default: 50% ]";
 
-        [SettingPropertyFloatingInteger("{=player_settlement_n_20}Settlement Cycle Speed", 0.01f, 10f, "#0%", HintText = CycleSpeed_Hint, RequireRestart = false, Order = 24)]
+        [SettingPropertyFloatingInteger("{=player_settlement_local_n_20}Settlement Cycle Speed", 0.01f, 10f, "#0%", HintText = CycleSpeed_Hint, RequireRestart = false, Order = 24)]
         [SettingPropertyGroup("{=player_settlement_n_70}Settlement Placement")]
         public float CycleSpeed { get; set; } = 2f;
 
@@ -94,13 +94,13 @@ Default cycle and scale keys are 'Q' and 'E', unless remapped.  [ Default: 50% ]
         [SettingPropertyGroup("{=player_settlement_n_70}Settlement Placement")]
         public bool AllowGatePosition { get; set; } = true;
 
-        private const string DisableAutoHints_Hint = @"{=player_settlement_n_71}Will disable automatic hints shown during settlement placement. Hints can still be shown by pressing the help key, by default 'F1' unless remapped.  [ Default: OFF ]";
+        private const string DisableAutoHints_Hint = @"{=player_settlement_local_n_71}Start with the placement controls folded. The help key expands them. If the panel is unavailable, the help key still shows a hint. [Default: OFF]";
 
         [SettingPropertyBool("{=player_settlement_n_72}Disable Automatic Hints", HintText = DisableAutoHints_Hint, RequireRestart = false, Order = 26, IsToggle = false)]
         [SettingPropertyGroup("{=player_settlement_n_70}Settlement Placement")]
         public bool DisableAutoHints { get; set; } = false;
 
-        private const string HintDurationSeconds_Hint = @"{=player_settlement_n_117}Duration to display hints (in seconds). This is in addition to the base time that the game applies by default. [ Default: 3 ]";
+        private const string HintDurationSeconds_Hint = @"{=player_settlement_local_n_117}Additional display time for the popup when the placement panel is unavailable. [Default: 3 seconds]";
 
         [SettingPropertyInteger("{=player_settlement_n_116}Hint Duration", 1, 120, HintText = HintDurationSeconds_Hint, RequireRestart = false, Order = 27)]
         [SettingPropertyGroup("{=player_settlement_n_70}Settlement Placement")]
@@ -126,7 +126,7 @@ Default cycle and scale keys are 'Q' and 'E', unless remapped.  [ Default: 50% ]
 
         private const string RequireGold_Hint = "{=player_settlement_n_26}Requires a specified cost in local currency to build new town.  [ Default: ON ]";
 
-        [SettingPropertyBool("{=player_settlement_n_27}Require Town Cost", HintText = RequireGold_Hint, RequireRestart = false, Order = 3, IsToggle = false)]
+        [SettingPropertyBool("{=player_settlement_local_n_27}Require Town Cost", HintText = RequireGold_Hint, RequireRestart = false, Order = 3, IsToggle = false)]
         [SettingPropertyGroup("{=player_settlement_n_65}Player Settlements")]
         public bool RequireGold { get; set; } = true;
 
@@ -136,9 +136,9 @@ Default cycle and scale keys are 'Q' and 'E', unless remapped.  [ Default: 50% ]
         [SettingPropertyGroup("{=player_settlement_n_65}Player Settlements")]
         public int RequiredGold { get; set; } = 10_000;
 
-        private const string RebuildTownRequiredGold_Hint = "{=player_settlement_n_124}Specified cost in local currency to rebuild a town.  [ Default: 5 000 ]";
+        private const string RebuildTownRequiredGold_Hint = "{=player_settlement_local_n_124}Specified cost in local currency to rebuild a town.  [ Default: 5 000 ]";
 
-        [SettingPropertyInteger("{=player_settlement_n_125}Required Town Rebuild Cost", 1, 100_000_000, HintText = RebuildTownRequiredGold_Hint, RequireRestart = false, Order = 4)]
+        [SettingPropertyInteger("{=player_settlement_local_n_125}Required Town Rebuild Cost", 1, 100_000_000, HintText = RebuildTownRequiredGold_Hint, RequireRestart = false, Order = 4)]
         [SettingPropertyGroup("{=player_settlement_n_65}Player Settlements")]
         public int RebuildTownRequiredGold { get; set; } = 5_000;
 
@@ -150,37 +150,37 @@ Default cycle and scale keys are 'Q' and 'E', unless remapped.  [ Default: 50% ]
 
         private const string BuildDurationDays_Hint = "{=player_settlement_n_32}Specified days before town is done being built.  [ Default: 7 ]";
 
-        [SettingPropertyInteger("{=player_settlement_n_113}Build Duration Days (Town)", 1, 2480, HintText = BuildDurationDays_Hint, RequireRestart = false, Order = 6)]
+        [SettingPropertyInteger("{=player_settlement_local_n_113}Build Duration Days (Town)", 1, 2480, HintText = BuildDurationDays_Hint, RequireRestart = false, Order = 6)]
         [SettingPropertyGroup("{=player_settlement_n_65}Player Settlements")]
         public int BuildDurationDays { get; set; } = 7;
 
         private const string BuildCastleDurationDays_Hint = "{=player_settlement_n_111}Specified days before castle is done being built.  [ Default: 7 ]";
 
-        [SettingPropertyInteger("{=player_settlement_n_114}Build Duration Days (Castle)", 1, 2480, HintText = BuildCastleDurationDays_Hint, RequireRestart = false, Order = 6)]
+        [SettingPropertyInteger("{=player_settlement_local_n_114}Build Duration Days (Castle)", 1, 2480, HintText = BuildCastleDurationDays_Hint, RequireRestart = false, Order = 6)]
         [SettingPropertyGroup("{=player_settlement_n_65}Player Settlements")]
         public int BuildCastleDurationDays { get; set; } = 7;
 
         private const string BuildVillageDurationDays_Hint = "{=player_settlement_n_112}Specified days before village is done being built.  [ Default: 3 ]";
 
-        [SettingPropertyInteger("{=player_settlement_n_115}Build Duration Days (Village)", 1, 2480, HintText = BuildVillageDurationDays_Hint, RequireRestart = false, Order = 6)]
+        [SettingPropertyInteger("{=player_settlement_local_n_115}Build Duration Days (Village)", 1, 2480, HintText = BuildVillageDurationDays_Hint, RequireRestart = false, Order = 6)]
         [SettingPropertyGroup("{=player_settlement_n_65}Player Settlements")]
         public int BuildVillageDurationDays { get; set; } = 3;
 
-        private const string RebuildTownDurationDays_Hint = "{=player_settlement_n_118}Specified days before town is done being rebuilt.  [ Default: 5 ]";
+        private const string RebuildTownDurationDays_Hint = "{=player_settlement_local_n_118}Specified days before town is done being rebuilt.  [ Default: 5 ]";
 
-        [SettingPropertyInteger("{=player_settlement_n_121}Rebuild Duration Days (Town)", 1, 2480, HintText = RebuildTownDurationDays_Hint, RequireRestart = false, Order = 6)]
+        [SettingPropertyInteger("{=player_settlement_local_n_121}Rebuild Duration Days (Town)", 1, 2480, HintText = RebuildTownDurationDays_Hint, RequireRestart = false, Order = 6)]
         [SettingPropertyGroup("{=player_settlement_n_65}Player Settlements")]
         public int RebuildTownDurationDays { get; set; } = 5;
 
-        private const string RebuildCastleDurationDays_Hint = "{=player_settlement_n_119}Specified days before castle is done being rebuilt.  [ Default: 4 ]";
+        private const string RebuildCastleDurationDays_Hint = "{=player_settlement_local_n_119}Specified days before castle is done being rebuilt.  [ Default: 4 ]";
 
-        [SettingPropertyInteger("{=player_settlement_n_122}Rebuild Duration Days (Castle)", 1, 2480, HintText = RebuildCastleDurationDays_Hint, RequireRestart = false, Order = 6)]
+        [SettingPropertyInteger("{=player_settlement_local_n_122}Rebuild Duration Days (Castle)", 1, 2480, HintText = RebuildCastleDurationDays_Hint, RequireRestart = false, Order = 6)]
         [SettingPropertyGroup("{=player_settlement_n_65}Player Settlements")]
         public int RebuildCastleDurationDays { get; set; } = 7;
 
-        private const string RebuildVillageDurationDays_Hint = "{=player_settlement_n_120}Specified days before village is done being rebuilt.  [ Default: 2 ]";
+        private const string RebuildVillageDurationDays_Hint = "{=player_settlement_local_n_120}Specified days before village is done being rebuilt.  [ Default: 2 ]";
 
-        [SettingPropertyInteger("{=player_settlement_n_123}Rebuild Duration Days (Village)", 1, 2480, HintText = RebuildVillageDurationDays_Hint, RequireRestart = false, Order = 6)]
+        [SettingPropertyInteger("{=player_settlement_local_n_123}Rebuild Duration Days (Village)", 1, 2480, HintText = RebuildVillageDurationDays_Hint, RequireRestart = false, Order = 6)]
         [SettingPropertyGroup("{=player_settlement_n_65}Player Settlements")]
         public int RebuildVillageDurationDays { get; set; } = 2;
 
@@ -192,7 +192,7 @@ Default cycle and scale keys are 'Q' and 'E', unless remapped.  [ Default: 50% ]
 
         private const string RequireVillageGold_Hint = "{=player_settlement_n_36}Requires a specified cost in local currency to build new village.  [ Default: ON ]";
 
-        [SettingPropertyBool("{=player_settlement_n_37}Require Village Cost", HintText = RequireVillageGold_Hint, RequireRestart = false, Order = 8, IsToggle = false)]
+        [SettingPropertyBool("{=player_settlement_local_n_37}Require Village Cost", HintText = RequireVillageGold_Hint, RequireRestart = false, Order = 8, IsToggle = false)]
         [SettingPropertyGroup("{=player_settlement_n_65}Player Settlements")]
         public bool RequireVillageGold { get; set; } = true;
 
@@ -202,9 +202,9 @@ Default cycle and scale keys are 'Q' and 'E', unless remapped.  [ Default: 50% ]
         [SettingPropertyGroup("{=player_settlement_n_65}Player Settlements")]
         public int RequiredVillageGold { get; set; } = 3_000;
 
-        private const string RebuildVillageRequiredGold_Hint = "{=player_settlement_n_126}Specified cost in local currency to rebuild a village.  [ Default: 1 000 ]";
+        private const string RebuildVillageRequiredGold_Hint = "{=player_settlement_local_n_126}Specified cost in local currency to rebuild a village.  [ Default: 1 000 ]";
 
-        [SettingPropertyInteger("{=player_settlement_n_127}Required Village Rebuild Cost", 1, 100_000_000, HintText = RebuildVillageRequiredGold_Hint, RequireRestart = false, Order = 9)]
+        [SettingPropertyInteger("{=player_settlement_local_n_127}Required Village Rebuild Cost", 1, 100_000_000, HintText = RebuildVillageRequiredGold_Hint, RequireRestart = false, Order = 9)]
         [SettingPropertyGroup("{=player_settlement_n_65}Player Settlements")]
         public int RebuildVillageRequiredGold { get; set; } = 1_000;
 
@@ -222,7 +222,7 @@ Default cycle and scale keys are 'Q' and 'E', unless remapped.  [ Default: 50% ]
 
         private const string RequireCastleGold_Hint = "{=player_settlement_n_44}Requires a specified cost in local currency to build new castle.  [ Default: ON ]";
 
-        [SettingPropertyBool("{=player_settlement_n_45}Require Castle Cost", HintText = RequireCastleGold_Hint, RequireRestart = false, Order = 12, IsToggle = false)]
+        [SettingPropertyBool("{=player_settlement_local_n_45}Require Castle Cost", HintText = RequireCastleGold_Hint, RequireRestart = false, Order = 12, IsToggle = false)]
         [SettingPropertyGroup("{=player_settlement_n_65}Player Settlements")]
         public bool RequireCastleGold { get; set; } = true;
 
@@ -232,9 +232,9 @@ Default cycle and scale keys are 'Q' and 'E', unless remapped.  [ Default: 50% ]
         [SettingPropertyGroup("{=player_settlement_n_65}Player Settlements")]
         public int RequiredCastleGold { get; set; } = 7_500;
 
-        private const string RebuildCastleRequiredGold_Hint = "{=player_settlement_n_128}Specified cost in local currency to rebuild a castle.  [ Default: 3 500 ]";
+        private const string RebuildCastleRequiredGold_Hint = "{=player_settlement_local_n_128}Specified cost in local currency to rebuild a castle.  [ Default: 3 500 ]";
 
-        [SettingPropertyInteger("{=player_settlement_n_129}Required Castle Rebuild Cost", 1, 100_000_000, HintText = RebuildCastleRequiredGold_Hint, RequireRestart = false, Order = 13)]
+        [SettingPropertyInteger("{=player_settlement_local_n_129}Required Castle Rebuild Cost", 1, 100_000_000, HintText = RebuildCastleRequiredGold_Hint, RequireRestart = false, Order = 13)]
         [SettingPropertyGroup("{=player_settlement_n_65}Player Settlements")]
         public int RebuildCastleRequiredGold { get; set; } = 3_500;
 
@@ -256,7 +256,7 @@ Default cycle and scale keys are 'Q' and 'E', unless remapped.  [ Default: 50% ]
         [SettingPropertyGroup("{=player_settlement_n_65}Player Settlements")]
         public int MaxCastles { get; set; } = HardMaxCastles;
 
-        private const string MaxVillagesPerCastle_Hint = "{=player_settlement_n_54}Maximum number of player built villages per castle allowed.  [ Default: 4 ]";
+        private const string MaxVillagesPerCastle_Hint = "{=player_settlement_local_n_54}Maximum number of player built villages per castle allowed.  [ Default: 4 ]";
 
         [SettingPropertyInteger("{=player_settlement_n_55}Maximum Allowed Villages Per Castle", 0, HardMaxVillagesPerCastle, HintText = MaxVillagesPerCastle_Hint, RequireRestart = false, Order = 17)]
         [SettingPropertyGroup("{=player_settlement_n_65}Player Settlements")]
@@ -280,9 +280,9 @@ Default cycle and scale keys are 'Q' and 'E', unless remapped.  [ Default: 50% ]
         [SettingPropertyGroup("{=player_settlement_n_65}Player Settlements")]
         public bool AddInitialMilitia { get; set; } = true;
 
-        private const string AddInitialNotables_Hint = "{=player_settlement_n_62}Will add initial notables for new towns and villages.  [ Default: ON ]";
+        private const string AddInitialNotables_Hint = "{=player_settlement_local_n_62}Will add initial notables for new towns and villages.  [ Default: ON ]";
 
-        [SettingPropertyBool("{=player_settlement_n_63}Add Initial Notables", HintText = AddInitialNotables_Hint, RequireRestart = false, Order = 22, IsToggle = false)]
+        [SettingPropertyBool("{=player_settlement_local_n_63}Add Initial Notables", HintText = AddInitialNotables_Hint, RequireRestart = false, Order = 22, IsToggle = false)]
         [SettingPropertyGroup("{=player_settlement_n_65}Player Settlements")]
         public bool AddInitialNotables { get; set; } = true;
 

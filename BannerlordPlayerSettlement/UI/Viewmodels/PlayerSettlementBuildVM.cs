@@ -186,7 +186,7 @@ namespace BannerlordPlayerSettlement.UI.Viewmodels
                 {
                     if ((Hero.MainHero?.Clan?.Tier ?? 0) < Main.Settings.RequiredClanTier)
                     {
-                        disableReason ??= new TextObject("{=player_settlement_h_03}Clan tier too low. {TIER} required");
+                        disableReason ??= new TextObject("{=player_settlement_local_h_03}Clan tier too low. {TIER} required");
                         disableReason.SetTextVariable("TIER", Main.Settings.RequiredClanTier);
                     }
                 }
@@ -235,7 +235,7 @@ namespace BannerlordPlayerSettlement.UI.Viewmodels
             }
             else
             {
-                disableReason = new TextObject("{=player_settlement_h_04}Player Settlement not enabled");
+                disableReason = new TextObject("{=player_settlement_local_h_04}Player Settlement not enabled");
             }
 
             if (disableReason == null)

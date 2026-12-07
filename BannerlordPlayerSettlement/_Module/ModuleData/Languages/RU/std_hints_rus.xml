@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+    <tags>
+        <tag language="Русский" />
+    </tags>
+    <strings>
+        <string id="player_settlement_h_01" text="Собственное поселение" />
+        <string id="player_settlement_h_02" text="Нет активной игры!" />
+        <string id="player_settlement_local_h_03" text="Уровень клана слишком низок. Нужен уровень {TIER}." />
+        <string id="player_settlement_local_h_04" text="Мод Player Settlement отключён." />
+        <string id="player_settlement_h_05" text="Недостаточно средств ({CURRENT_FUNDS}/{REQUIRED_FUNDS})" />
+        <string id="player_settlement_h_06" text="Идёт строительство" />
+        <string id="player_settlement_h_07" text="Невозможно построить город: {TOWN_REASON}&#10;&#10;Невозможно построить замок: {CASTLE_REASON}&#10;&#10;Невозможно построить деревню: {VILLAGE_REASON}" />
+        <string id="player_settlement_h_08" text="Достигнуто максимальное число городов" />
+        <string id="player_settlement_h_09" text="Достигнуто максимальное число замков" />
+        <string id="player_settlement_h_10" text="Достигнуто максимальное число деревень" />
+        <string id="player_settlement_h_11" text="Не найдено поселение, к которому можно привязать деревню" />
+        <string id="player_settlement_local_h_12" text="Показать или скрыть варианты строительства" />
+        <string id="player_settlement_local_h_13" text="Невозможно перестроить поселение: {REASON}" />
+    </strings>
+</base>

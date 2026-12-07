@@ -1,0 +1,18 @@
+<Prefab>
+  <Window>
+    <Widget DoNotAcceptEvents="true" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent">
+      <Children>
+        <ListPanel IsVisible="@IsVisible" DoNotAcceptEvents="true" WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="420" MaxHeight="410" ClipContents="true" HorizontalAlignment="Left" VerticalAlignment="Top" MarginLeft="16" MarginTop="145" StackLayout.LayoutMethod="VerticalTopToBottom" Sprite="BlankWhiteSquare_9" Color="#0E0B08D0">
+          <Children>
+            <Widget DoNotAcceptEvents="true" WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="2" Sprite="BlankWhiteSquare_9" Color="#C9A25EFF" />
+            <TextWidget DoNotAcceptEvents="true" WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" MarginLeft="14" MarginRight="14" MarginTop="8" Brush="Tooltip.Description.Text" Brush.FontColor="#E3C27EFF" Brush.FontSize="20" Text="@Title" />
+            <TextWidget IsVisible="@IsExpanded" DoNotAcceptEvents="true" WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" MarginLeft="14" MarginRight="14" MarginTop="6" Brush="Tooltip.Description.Text" Brush.FontColor="#EED4A9FF" Brush.FontSize="16" Text="@Text" />
+            <Widget IsVisible="@IsExpanded" DoNotAcceptEvents="true" WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="1" MarginLeft="14" MarginRight="14" MarginTop="6" Sprite="BlankWhiteSquare_9" Color="#C9A25E80" />
+            <TextWidget IsVisible="@IsExpanded" DoNotAcceptEvents="true" WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" MarginLeft="14" MarginRight="14" MarginTop="5" Brush="Tooltip.Description.Text" Brush.FontColor="#EED4A9FF" Brush.FontSize="16" Text="@MouseControls" />
+            <TextWidget DoNotAcceptEvents="true" WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" MarginLeft="14" MarginRight="14" MarginTop="6" MarginBottom="10" Brush="Tooltip.Description.Text" Brush.FontColor="#A8977AFF" Brush.FontSize="14" Text="@Footer" />
+          </Children>
+        </ListPanel>
+      </Children>
+    </Widget>
+  </Window>
+</Prefab>

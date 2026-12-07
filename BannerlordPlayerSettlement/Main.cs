@@ -17,6 +17,7 @@ using BannerlordPlayerSettlement.HotKeys;
 using BannerlordPlayerSettlement.Patches.Compatibility.Interfaces;
 using BannerlordPlayerSettlement.Saves;
 using BannerlordPlayerSettlement.UI.Viewmodels;
+using BannerlordPlayerSettlement.UI;
 using BannerlordPlayerSettlement.Utils;
 
 using HarmonyLib;
@@ -208,6 +209,9 @@ namespace BannerlordPlayerSettlement
                     }
 
                     CultureTemplates = GatherTemplates();
+#if PS_MODEL_SCENE_PROBE
+                    SettlementModelSceneProbe.Run();
+#endif
 
                     var categoryName = TaleWorlds.MountAndBlade.Module.CurrentModule.GlobalTextManager.GetGameText("str_key_category_name");
 
@@ -222,7 +226,7 @@ namespace BannerlordPlayerSettlement
                             new ModifierKey
                             (
                                 "{=player_settlement_n_73}Show Help",
-                                "{=player_settlement_n_74}During player settlement placement when building, will show contextual help info.",
+                                "{=player_settlement_local_n_74}Folds or expands placement controls. If the panel is unavailable, shows a hint.",
                                 TaleWorlds.InputSystem.InputKey.F1,
                                 DefaultCategory
                             )
@@ -405,7 +409,7 @@ namespace BannerlordPlayerSettlement
                         (
                             new ModifierKey
                             (
-                                "{=player_settlement_n_109}Alternate Rotation Axis",
+                                "{=player_settlement_local_n_109}Alternate Rotation Axis",
                                 "{=player_settlement_n_110}During player settlement placement when building, will switch to alternate rotation mode when held together with the 'Rotation Modifier'. This changes the axis of rotation when using forwards and backwards rotation keys.",
                                 TaleWorlds.InputSystem.InputKey.LeftControl,
                                 RotateCategory
@@ -435,7 +439,7 @@ namespace BannerlordPlayerSettlement
                             new BasicHotKey
                             (
                                 "{=player_settlement_n_133}Un-Delete Mode",
-                                "{=player_settlement_n_134}During player settlement placement when building in deep edit mode, when held, the 'Delete Selection' button will instead undo the previous delete.",
+                                "{=player_settlement_local_n_134}During player settlement placement when building in deep edit mode, when held, the 'Delete Selection' button will instead undo the previous delete.",
                                 TaleWorlds.InputSystem.InputKey.LeftShift,
                                 DeleteCategory,
                                 "undelete"
@@ -619,9 +623,17 @@ namespace BannerlordPlayerSettlement
                 {
                     var initializer = (CampaignGameStarter) starterObject;
                     AddBehaviors(initializer);
+                    if (Harmony != null)
+                        PlacementControlsPanel.ReplaceLegacyPanel(Harmony);
                 }
             }
             catch (System.Exception e) { LogManager.Log.NotifyBad(e); }
+        }
+
+        public override void OnGameEnd(Game game)
+        {
+            PlacementInput.ClearNameInquiry();
+            base.OnGameEnd(game);
         }
 
         public override void RegisterSubModuleObjects(bool isSavedCampaign)

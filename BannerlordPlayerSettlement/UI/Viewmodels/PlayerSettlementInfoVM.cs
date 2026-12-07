@@ -30,7 +30,7 @@ namespace BannerlordPlayerSettlement.UI.Viewmodels
             _playerVillageBuildInfo = new PlayerSettlementBuildVM(this, SettlementType.Village);
             _playerCastleBuildInfo = new PlayerSettlementBuildVM(this, SettlementType.Castle);
 
-            ExtendHint = new HintViewModel(new TextObject("{=player_settlement_h_12}Show/Hide player settlement build options"));
+            ExtendHint = new HintViewModel(new TextObject("{=player_settlement_local_h_12}Show/Hide player settlement build options"));
 
             CalculateEnabled();
         }

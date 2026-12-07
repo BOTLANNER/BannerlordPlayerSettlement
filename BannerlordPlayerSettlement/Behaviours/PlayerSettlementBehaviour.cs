@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Xml;
@@ -7,6 +7,7 @@ using BannerlordPlayerSettlement.Descriptors;
 using BannerlordPlayerSettlement.Extensions;
 using BannerlordPlayerSettlement.Patches;
 using BannerlordPlayerSettlement.Saves;
+using BannerlordPlayerSettlement.UI;
 using BannerlordPlayerSettlement.UI.Viewmodels;
 using BannerlordPlayerSettlement.Utils;
 
@@ -163,6 +164,7 @@ namespace BannerlordPlayerSettlement.Behaviours
 
         private List<DeepTransformEdit> deepTransformEdits = new List<DeepTransformEdit>();
         private List<GameEntity> settlementVisualEntityChildren = new();
+        private readonly PlacementPartPicker _partPicker = new();
         #endregion
 
         #region Gate and Port Placement
@@ -184,6 +186,9 @@ namespace BannerlordPlayerSettlement.Behaviours
         public bool IsDeepEdit => deepEdit && currentDeepTarget != null && IsPlacingSettlement && !IsPlacingGate && !IsPlacingPort;
         public bool IsPlacingGate => ghostGateVisualEntity != null && applyPending != null;
         public bool IsPlacingPort => ghostPortVisualEntity != null && applyPending != null;
+
+        internal bool CanTransformPlacement => IsPlacingSettlement && !IsPlacingGate && !IsPlacingPort;
+        internal bool IsPlacing => IsPlacingSettlement || IsPlacingGate || IsPlacingPort;
 
         public bool PlacementSupported { get; set; }
 
@@ -297,9 +302,9 @@ namespace BannerlordPlayerSettlement.Behaviours
 
         private void SetupConversationDialogues(CampaignGameStarter starter)
         {
-            starter.AddPlayerLine("player_settlement_build_options_intro", "hero_main_options", "player_settlement_build_options_response", "{=player_settlement_25}I would like to review my options for building a settlement.", new ConversationSentence.OnConditionDelegate(this.conv_build_start_condition), null, 100, new ConversationSentence.OnClickableConditionDelegate(this.conv_build_start_clickable), null);
+            starter.AddPlayerLine("player_settlement_build_options_intro", "hero_main_options", "player_settlement_build_options_response", "{=player_settlement_local_25}I would like to review my options for building a settlement.", new ConversationSentence.OnConditionDelegate(this.conv_build_start_condition), null, 100, new ConversationSentence.OnClickableConditionDelegate(this.conv_build_start_clickable), null);
             starter.AddDialogLine("player_settlement_build_options_response_dialogue", "player_settlement_build_options_response", "player_settlement_build_options_choices", "{=k7ebznzr}Yes?", null, null, 100, null);
-            starter.AddPlayerLine("player_settlement_rebuild_settlement", "player_settlement_build_options_choices", "close_window", "{=player_settlement_40}We should rebuild this settlement.", new ConversationSentence.OnConditionDelegate(() => conv_rebuild_condition()), new ConversationSentence.OnConsequenceDelegate(() => conv_rebuild_consequence()), 100, new ConversationSentence.OnClickableConditionDelegate((out TextObject t) => conv_rebuild_clickable(out t)), null);
+            starter.AddPlayerLine("player_settlement_rebuild_settlement", "player_settlement_build_options_choices", "close_window", "{=player_settlement_local_40}We should rebuild this settlement.", new ConversationSentence.OnConditionDelegate(() => conv_rebuild_condition()), new ConversationSentence.OnConsequenceDelegate(() => conv_rebuild_consequence()), 100, new ConversationSentence.OnClickableConditionDelegate((out TextObject t) => conv_rebuild_clickable(out t)), null);
             starter.AddPlayerLine("player_settlement_build_town", "player_settlement_build_options_choices", "close_window", "{=player_settlement_26}We should build a town.", new ConversationSentence.OnConditionDelegate(this.conv_build_town_condition), new ConversationSentence.OnConsequenceDelegate(() => this.conv_build_consequence(SettlementType.Town)), 100, new ConversationSentence.OnClickableConditionDelegate(this.conv_build_town_clickable), null);
             starter.AddPlayerLine("player_settlement_build_village", "player_settlement_build_options_choices", "close_window", "{=player_settlement_27}We should build a village.", new ConversationSentence.OnConditionDelegate(this.conv_build_village_condition), new ConversationSentence.OnConsequenceDelegate(() => this.conv_build_consequence(SettlementType.Village)), 100, new ConversationSentence.OnClickableConditionDelegate(this.conv_build_village_clickable), null);
             starter.AddPlayerLine("player_settlement_build_castle", "player_settlement_build_options_choices", "close_window", "{=player_settlement_28}We should build a castle.", new ConversationSentence.OnConditionDelegate(this.conv_build_castle_condition), new ConversationSentence.OnConsequenceDelegate(() => this.conv_build_consequence(SettlementType.Castle)), 100, new ConversationSentence.OnClickableConditionDelegate(this.conv_build_castle_clickable), null);
@@ -500,7 +505,7 @@ namespace BannerlordPlayerSettlement.Behaviours
             bool canRebuild = conv_rebuild_clickable(out TextObject explanation2);
             if (!canRebuild && explanation2 != null && !string.IsNullOrEmpty(explanation2.ToString()))
             {
-                var rebuildReason = new TextObject("{=player_settlement_h_13}Cannot rebuild settlement: {REASON}");
+                var rebuildReason = new TextObject("{=player_settlement_local_h_13}Cannot rebuild settlement: {REASON}");
                 rebuildReason.SetTextVariable("REASON", explanation2);
                 if (explanation == null)
                 {
@@ -566,9 +571,9 @@ namespace BannerlordPlayerSettlement.Behaviours
                 campaignGameSystemStarter.AddGameMenu(PlayerSettlementUnderConstructionMenu, "{=!}{SETTLEMENT_INFO}", new OnInitDelegate(PlayerSettlementBehaviour.game_menu_town_under_construction_on_init), GameMenu.MenuOverlayType.SettlementWithBoth, GameMenu.MenuFlags.None, null);
                 campaignGameSystemStarter.AddGameMenuOption(PlayerSettlementUnderConstructionMenu, "town_leave", "{=3sRdGQou}Leave", new GameMenuOption.OnConditionDelegate(PlayerSettlementBehaviour.game_menu_town_under_construction_town_leave_on_condition), new GameMenuOption.OnConsequenceDelegate(PlayerSettlementBehaviour.game_menu_town_under_construction_settlement_leave_on_consequence), true, -1, false, null);
 
-                campaignGameSystemStarter.AddGameMenuOption("town", "leave_rebuild", "{=player_settlement_41}Rebuild Settlement", new GameMenuOption.OnConditionDelegate(PlayerSettlementBehaviour.game_menu_rebuild_condition), new GameMenuOption.OnConsequenceDelegate(PlayerSettlementBehaviour.game_menu_rebuild_consequence), false, -1, false, null);
-                campaignGameSystemStarter.AddGameMenuOption("castle", "leave_rebuild", "{=player_settlement_41}Rebuild Settlement", new GameMenuOption.OnConditionDelegate(PlayerSettlementBehaviour.game_menu_rebuild_condition), new GameMenuOption.OnConsequenceDelegate(PlayerSettlementBehaviour.game_menu_rebuild_consequence), false, -1, false, null);
-                campaignGameSystemStarter.AddGameMenuOption("village", "leave_rebuild", "{=player_settlement_41}Rebuild Settlement", new GameMenuOption.OnConditionDelegate(PlayerSettlementBehaviour.game_menu_rebuild_condition), new GameMenuOption.OnConsequenceDelegate(PlayerSettlementBehaviour.game_menu_rebuild_consequence), false, -1, false, null);
+                campaignGameSystemStarter.AddGameMenuOption("town", "leave_rebuild", "{=player_settlement_local_41}Rebuild Settlement", new GameMenuOption.OnConditionDelegate(PlayerSettlementBehaviour.game_menu_rebuild_condition), new GameMenuOption.OnConsequenceDelegate(PlayerSettlementBehaviour.game_menu_rebuild_consequence), false, -1, false, null);
+                campaignGameSystemStarter.AddGameMenuOption("castle", "leave_rebuild", "{=player_settlement_local_41}Rebuild Settlement", new GameMenuOption.OnConditionDelegate(PlayerSettlementBehaviour.game_menu_rebuild_condition), new GameMenuOption.OnConsequenceDelegate(PlayerSettlementBehaviour.game_menu_rebuild_consequence), false, -1, false, null);
+                campaignGameSystemStarter.AddGameMenuOption("village", "leave_rebuild", "{=player_settlement_local_41}Rebuild Settlement", new GameMenuOption.OnConditionDelegate(PlayerSettlementBehaviour.game_menu_rebuild_condition), new GameMenuOption.OnConsequenceDelegate(PlayerSettlementBehaviour.game_menu_rebuild_consequence), false, -1, false, null);
             }
             catch (Exception e)
             {
@@ -871,7 +876,7 @@ namespace BannerlordPlayerSettlement.Behaviours
 
         public void OnBeforeTick(ref MapCameraView.InputInformation inputInformation)
         {
-            if (Main.Settings != null && Main.Settings.Enabled && PlayerSettlementInfo.Instance != null)
+            if (!PlacementInput.IsNaming && Main.Settings != null && Main.Settings.Enabled && PlayerSettlementInfo.Instance != null)
             {
                 if (Game.Current.GameStateManager.ActiveState is not MapState mapState)
                 {
@@ -887,7 +892,7 @@ namespace BannerlordPlayerSettlement.Behaviours
                     Campaign.Current.TimeControlMode = CampaignTimeControlMode.Stop;
                     Campaign.Current.SetTimeControlModeLock(true);
 
-                    if (mapScreen.Input.IsKeyReleased(Main.Submodule!.HelpKey.GetInputKey()))
+                    if (PlacementInput.IsKeyReleased(mapScreen.Input, Main.Submodule!.HelpKey.GetInputKey()))
                     {
                         ShowPortPosHelp(forceShow: true);
                     }
@@ -941,7 +946,7 @@ namespace BannerlordPlayerSettlement.Behaviours
                     Campaign.Current.TimeControlMode = CampaignTimeControlMode.Stop;
                     Campaign.Current.SetTimeControlModeLock(true);
 
-                    if (mapScreen.Input.IsKeyReleased(Main.Submodule!.HelpKey.GetInputKey()))
+                    if (PlacementInput.IsKeyReleased(mapScreen.Input, Main.Submodule!.HelpKey.GetInputKey()))
                     {
                         ShowGatePosHelp(forceShow: true);
                     }
@@ -972,7 +977,7 @@ namespace BannerlordPlayerSettlement.Behaviours
                 }
 
 
-                var deepEditChanged = mapScreen.SceneLayer.Input.IsKeyReleased(Main.Submodule!.DeepEditToggleKey.GetInputKey());
+                var deepEditChanged = PlacementInput.IsKeyReleased(mapScreen.SceneLayer.Input, Main.Submodule!.DeepEditToggleKey.GetInputKey());
                 if (IsPlacingSettlement && deepEditChanged)
                 {
                     ToggleDeepEdit();
@@ -985,7 +990,7 @@ namespace BannerlordPlayerSettlement.Behaviours
                     Campaign.Current.TimeControlMode = CampaignTimeControlMode.Stop;
                     Campaign.Current.SetTimeControlModeLock(true);
 
-                    if (mapScreen.Input.IsKeyReleased(Main.Submodule!.HelpKey.GetInputKey()))
+                    if (PlacementInput.IsKeyReleased(mapScreen.Input, Main.Submodule!.HelpKey.GetInputKey()))
                     {
                         if (IsDeepEdit)
                         {
@@ -997,6 +1002,7 @@ namespace BannerlordPlayerSettlement.Behaviours
                         }
                     }
 
+                    var previousOffsets = deepTransformEdits.FirstOrDefault(dte => dte.Index < 0)?.Transform?.Offsets ?? Vec3.Zero;
                     if (deepEditPrefab == settlementVisualPrefab)
                     {
                         foreach (var dte in deepTransformEdits)
@@ -1029,7 +1035,22 @@ namespace BannerlordPlayerSettlement.Behaviours
                         return;
                     }
 
-                    if (mapScreen.Input.IsKeyDown(Main.Submodule!.DeepEditApplyKey.GetInputKey()))
+                    var mouseInput = mapScreen.SceneLayer.Input;
+                    if (!inputInformation.IsInMenu)
+                    {
+                        int selectionScroll = PlacementInput.ConsumeSelectionScroll(mouseInput, ref inputInformation);
+                        if (selectionScroll != 0)
+                        {
+                            if (IsDeepEdit)
+                                UpdateDeepTarget(forward: selectionScroll > 0);
+                            else if (availableModels.Count > 1)
+                                UpdateSettlementVisualEntity(forward: selectionScroll > 0);
+                            return;
+                        }
+                    }
+                    var mouseGesture = PlacementInput.ReadMouseGesture(mouseInput, inputInformation.RightMouseButtonDown);
+
+                    if (PlacementInput.IsKeyDown(mapScreen.Input, Main.Submodule!.DeepEditApplyKey.GetInputKey()))
                     {
                         if (IsDeepEdit)
                         {
@@ -1071,16 +1092,16 @@ namespace BannerlordPlayerSettlement.Behaviours
                         }
                     }
 
-                    var scaleModifierDown = mapScreen.SceneLayer.Input.IsKeyDown(Main.Submodule!.ScaleModifierKey.GetInputKey());
-                    var cycleModifierDown = mapScreen.SceneLayer.Input.IsKeyDown(Main.Submodule!.CycleModifierKey.GetInputKey());
+                    var scaleModifierDown = PlacementInput.IsKeyDown(mapScreen.SceneLayer.Input, Main.Submodule!.ScaleModifierKey.GetInputKey());
+                    var cycleModifierDown = PlacementInput.IsKeyDown(mapScreen.SceneLayer.Input, Main.Submodule!.CycleModifierKey.GetInputKey());
 
                     if (scaleModifierDown)
                     {
-                        var scaleBackRelease = mapScreen.SceneLayer.Input.IsKeyReleased(Main.Submodule!.ScaleSmallerKey.GetInputKey());
-                        var scaleForwardRelease = mapScreen.SceneLayer.Input.IsKeyReleased(Main.Submodule!.ScaleBiggerKey.GetInputKey());
+                        var scaleBackRelease = PlacementInput.IsKeyReleased(mapScreen.SceneLayer.Input, Main.Submodule!.ScaleSmallerKey.GetInputKey());
+                        var scaleForwardRelease = PlacementInput.IsKeyReleased(mapScreen.SceneLayer.Input, Main.Submodule!.ScaleBiggerKey.GetInputKey());
 
-                        var scaleBackHeld = mapScreen.SceneLayer.Input.IsKeyDown(Main.Submodule!.ScaleSmallerKey.GetInputKey());
-                        var scaleForwardHeld = mapScreen.SceneLayer.Input.IsKeyDown(Main.Submodule!.ScaleBiggerKey.GetInputKey());
+                        var scaleBackHeld = PlacementInput.IsKeyDown(mapScreen.SceneLayer.Input, Main.Submodule!.ScaleSmallerKey.GetInputKey());
+                        var scaleForwardHeld = PlacementInput.IsKeyDown(mapScreen.SceneLayer.Input, Main.Submodule!.ScaleBiggerKey.GetInputKey());
 
                         var holdWait = 1 / Main.Settings.CycleSpeed;
 
@@ -1140,17 +1161,17 @@ namespace BannerlordPlayerSettlement.Behaviours
                     }
                     else if (cycleModifierDown)
                     {
-                        var cycleBackRelease = mapScreen.SceneLayer.Input.IsKeyReleased(Main.Submodule!.CycleBackKey.GetInputKey());
-                        var cycleForwardRelease = mapScreen.SceneLayer.Input.IsKeyReleased(Main.Submodule!.CycleNextKey.GetInputKey());
+                        var cycleBackRelease = PlacementInput.IsKeyReleased(mapScreen.SceneLayer.Input, Main.Submodule!.CycleBackKey.GetInputKey());
+                        var cycleForwardRelease = PlacementInput.IsKeyReleased(mapScreen.SceneLayer.Input, Main.Submodule!.CycleNextKey.GetInputKey());
 
-                        var cycleBackHeld = mapScreen.SceneLayer.Input.IsKeyDown(Main.Submodule!.CycleBackKey.GetInputKey());
-                        var cycleForwardHeld = mapScreen.SceneLayer.Input.IsKeyDown(Main.Submodule!.CycleNextKey.GetInputKey());
+                        var cycleBackHeld = PlacementInput.IsKeyDown(mapScreen.SceneLayer.Input, Main.Submodule!.CycleBackKey.GetInputKey());
+                        var cycleForwardHeld = PlacementInput.IsKeyDown(mapScreen.SceneLayer.Input, Main.Submodule!.CycleNextKey.GetInputKey());
 
-                        var moveUpRelease = mapScreen.SceneLayer.Input.IsKeyReleased(Main.Submodule!.MoveUpKey.GetInputKey());
-                        var moveDownRelease = mapScreen.SceneLayer.Input.IsKeyReleased(Main.Submodule!.MoveDownKey.GetInputKey());
+                        var moveUpRelease = PlacementInput.IsKeyReleased(mapScreen.SceneLayer.Input, Main.Submodule!.MoveUpKey.GetInputKey());
+                        var moveDownRelease = PlacementInput.IsKeyReleased(mapScreen.SceneLayer.Input, Main.Submodule!.MoveDownKey.GetInputKey());
 
-                        var moveUpHeld = mapScreen.SceneLayer.Input.IsKeyDown(Main.Submodule!.MoveUpKey.GetInputKey());
-                        var moveDownHeld = mapScreen.SceneLayer.Input.IsKeyDown(Main.Submodule!.MoveDownKey.GetInputKey());
+                        var moveUpHeld = PlacementInput.IsKeyDown(mapScreen.SceneLayer.Input, Main.Submodule!.MoveUpKey.GetInputKey());
+                        var moveDownHeld = PlacementInput.IsKeyDown(mapScreen.SceneLayer.Input, Main.Submodule!.MoveDownKey.GetInputKey());
 
                         var holdWait = 1 / Main.Settings.CycleSpeed;
                         if (IsDeepEdit)
@@ -1430,8 +1451,8 @@ namespace BannerlordPlayerSettlement.Behaviours
 
                     if (IsDeepEdit)
                     {
-                        var undeleteModifierDown = mapScreen.SceneLayer.Input.IsKeyDown(Main.Submodule!.UnDeleteModifierKey.GetInputKey());
-                        var deleteRelease = mapScreen.SceneLayer.Input.IsKeyReleased(Main.Submodule!.DeleteKey.GetInputKey());
+                        var undeleteModifierDown = PlacementInput.IsKeyDown(mapScreen.SceneLayer.Input, Main.Submodule!.UnDeleteModifierKey.GetInputKey());
+                        var deleteRelease = PlacementInput.IsKeyReleased(mapScreen.SceneLayer.Input, Main.Submodule!.DeleteKey.GetInputKey());
                         if (deleteRelease)
                         {
                             if (undeleteModifierDown)
@@ -1468,8 +1489,8 @@ namespace BannerlordPlayerSettlement.Behaviours
 
                     MatrixFrame identity = previous; //MatrixFrame.Identity;
 
-                    // When not in deep edit, the settlement visual must follow the mouse
-                    if (!IsDeepEdit)
+                    // Keep the placement point steady while a right-button drag transforms the preview.
+                    if (!IsDeepEdit && mouseGesture == PlacementMouseGesture.None)
                     {
                         Vec3 worldMouseNear = Vec3.Zero;
                         Vec3 worldMouseFar = Vec3.Zero;
@@ -1481,6 +1502,11 @@ namespace BannerlordPlayerSettlement.Behaviours
 
 
                         identity.origin = intersectionPoint2;
+                    }
+                    else
+                    {
+                        // The preview already includes last frame’s offsets, which SetFrame applies again.
+                        identity.origin -= previousOffsets;
                     }
 
                     var settlementDte = deepTransformEdits.FirstOrDefault(dte => dte.Index < 0);
@@ -1495,17 +1521,18 @@ namespace BannerlordPlayerSettlement.Behaviours
 
                     var rotateSidesVelocity = 0f;
                     var rotateForwardVelocity = 0f;
-                    var rotateModifierDown = mapScreen.SceneLayer.Input.IsKeyDown(Main.Submodule!.RotateModifierKey.GetInputKey());
-                    var rotateExtraModifierDown = mapScreen.SceneLayer.Input.IsKeyDown(Main.Submodule!.RotateAlternateModifierKey.GetInputKey());
+                    var rotateModifierDown = PlacementInput.IsKeyDown(mapScreen.SceneLayer.Input, Main.Submodule!.RotateModifierKey.GetInputKey());
+                    var rotateExtraModifierDown = PlacementInput.IsKeyDown(mapScreen.SceneLayer.Input, Main.Submodule!.RotateAlternateModifierKey.GetInputKey());
 
-                    var rotateLeftKeyDown = mapScreen.SceneLayer.Input.IsKeyDown(Main.Submodule!.RotatePreviousKey.GetInputKey());
-                    var rotateRightKeyDown = mapScreen.SceneLayer.Input.IsKeyDown(Main.Submodule!.RotateNextKey.GetInputKey());
+                    var rotateLeftKeyDown = PlacementInput.IsKeyDown(mapScreen.SceneLayer.Input, Main.Submodule!.RotatePreviousKey.GetInputKey());
+                    var rotateRightKeyDown = PlacementInput.IsKeyDown(mapScreen.SceneLayer.Input, Main.Submodule!.RotateNextKey.GetInputKey());
 
-                    var rotateForwardKeyDown = mapScreen.SceneLayer.Input.IsKeyDown(Main.Submodule!.RotateForwardKey.GetInputKey());
-                    var rotateBackwardKeyDown = mapScreen.SceneLayer.Input.IsKeyDown(Main.Submodule!.RotateBackwardsKey.GetInputKey());
+                    var rotateForwardKeyDown = PlacementInput.IsKeyDown(mapScreen.SceneLayer.Input, Main.Submodule!.RotateForwardKey.GetInputKey());
+                    var rotateBackwardKeyDown = PlacementInput.IsKeyDown(mapScreen.SceneLayer.Input, Main.Submodule!.RotateBackwardsKey.GetInputKey());
 
                     // When in deep edit, the targeted model must follow the mouse when both rotate modifier and left mouse is down/held
-                    if (IsDeepEdit && rotateModifierDown && mapScreen.SceneLayer.Input.IsKeyDown(TaleWorlds.InputSystem.InputKey.LeftMouseButton))
+                    if (mouseGesture == PlacementMouseGesture.None && IsDeepEdit && rotateModifierDown &&
+                        PlacementInput.IsKeyDown(mapScreen.SceneLayer.Input, InputKey.LeftMouseButton))
                     {
                         Vec3 worldMouseNear = Vec3.Zero;
                         Vec3 worldMouseFar = Vec3.Zero;
@@ -1544,21 +1571,12 @@ namespace BannerlordPlayerSettlement.Behaviours
                         MarkEdited(editTarget);
                     }
                     rotateSidesVelocity = rotateSidesVelocity + inputInformation.HorizontalCameraInput * 1.75f * inputInformation.Dt;
-                    if (inputInformation.RightMouseButtonDown && rotateModifierDown)
-                    {
-                        rotateSidesVelocity += 0.01f * inputInformation.MouseSensitivity * inputInformation.MouseMoveX;
-
-                        // Divide by 5 for actual settings
-                        rotateSidesVelocity *= (Main.Settings.MouseRotationModifier / 5);
-                        MarkEdited(editTarget);
-                    }
-                    else if (rotateModifierDown && (rotateLeftKeyDown || rotateRightKeyDown))
+                    if (rotateModifierDown && (rotateLeftKeyDown || rotateRightKeyDown))
                     {
                         // Divide by 5 for actual settings
                         rotateSidesVelocity *= (Main.Settings.KeyRotationModifier / 5);
                         MarkEdited(editTarget);
                     }
-
 
                     var sidesBearing = rotateSidesVelocity;
                     frame.rotation.RotateAboutUp(-sidesBearing);
@@ -1574,6 +1592,11 @@ namespace BannerlordPlayerSettlement.Behaviours
                         frame.rotation.RotateAboutForward(-forwardBearing);
                     }
                     frame.Scale(new Vec3(deepEditScale, deepEditScale, deepEditScale));
+                    if (PlacementMouseControls.Apply(mouseGesture, ref frame, inputInformation.MouseMoveX,
+                        inputInformation.MouseMoveY, inputInformation.MouseSensitivity, Main.Settings.MouseRotationModifier))
+                    {
+                        MarkEdited(editTarget);
+                    }
 
                     // Reset otherwise scale gets infinitely affected
                     deepEditScale = 1f;
@@ -1596,7 +1619,7 @@ namespace BannerlordPlayerSettlement.Behaviours
                     // Store last frame after all edits
                     settlementPlacementFrame = settlementVisualEntity.GetFrame();
 
-                    if (!IsDeepEdit)
+                    if (!IsDeepEdit && mouseGesture == PlacementMouseGesture.None)
                     {
                         bool flag = currentFace.IsValid() && currentFace.FaceIslandIndex == MobileParty.MainParty.CurrentNavigationFace.FaceIslandIndex; // Campaign.Current.MapSceneWrapper.AreFacesOnSameIsland(currentFace, MobileParty.MainParty.CurrentNavigationFace, ignoreDisabled: false);
                         mapScreen.SceneLayer.ActiveCursor = (flag ? CursorType.Default : CursorType.Disabled);
@@ -1610,34 +1633,45 @@ namespace BannerlordPlayerSettlement.Behaviours
 
         private static void ShowDeepEditHelp(bool forceShow = false)
         {
-            if (Main.Settings!.DisableAutoHints && !forceShow)
+            if (PlacementControlsPanel.HandleHint(forceShow) || (Main.Settings!.DisableAutoHints && !forceShow))
             {
                 return;
             }
 
-            TextObject deepEditMessage = new TextObject("{=player_settlement_38}Press {HELP_KEY} for help. \r\nPress {APPLY_KEY} to apply or press {ESC_KEY} to cancel.  \r\nUse {DEEP_EDIT_KEY} to switch from deep edit mode to placement mode. \r\nUse {CYCLE_MODIFIER_KEY} and {CYCLE_BACK_KEY} / {CYCLE_NEXT_KEY} to change selected sub model.\r\nUse {ROTATE_MODIFIER_KEY} and {MOUSE_CLICK} to reposition. \r\nUse {ROTATE_MODIFIER_KEY} and {ROTATE_BACK_KEY} / {ROTATE_NEXT_KEY} to change rotation. \r\nUse {ROTATE_MODIFIER_KEY} and {ROTATE_FORWARD_KEY} / {ROTATE_BACKWARD_KEY} to change forward rotation. \r\nUse {ROTATE_MODIFIER_KEY} + {ROTATE_MODIFIER_ALTERNATE} and {ROTATE_FORWARD_KEY} / {ROTATE_BACKWARD_KEY} to change axis rotation. \r\nUse {SCALE_MODIFIER_KEY} and {SCALE_BACK_KEY} / {SCALE_NEXT_KEY} to change scale. \r\nUse {CYCLE_MODIFIER_KEY} and {MOVE_UP_KEY} / {MOVE_DOWN_KEY} to move up or down. \r\nUse {DELETE_KEY} to delete selection. \r\nUse {UNDELETE_MODIFIER_KEY} and {DELETE_KEY} to un-delete previous deletion.");
-            deepEditMessage.SetTextVariable("HELP_KEY", TaleWorlds.Core.HyperlinkTexts.GetKeyHyperlinkText(Main.Submodule!.HelpKey.GetInputKey().ToString()));
-            deepEditMessage.SetTextVariable("ESC_KEY", TaleWorlds.Core.HyperlinkTexts.GetKeyHyperlinkText(InputKey.Escape.ToString()));
-            deepEditMessage.SetTextVariable("APPLY_KEY", TaleWorlds.Core.HyperlinkTexts.GetKeyHyperlinkText(Main.Submodule!.DeepEditApplyKey.GetInputKey().ToString()));
-            deepEditMessage.SetTextVariable("DEEP_EDIT_KEY", TaleWorlds.Core.HyperlinkTexts.GetKeyHyperlinkText(Main.Submodule!.DeepEditToggleKey.GetInputKey().ToString()));
-            deepEditMessage.SetTextVariable("CYCLE_MODIFIER_KEY", HyperlinkTexts.GetKeyHyperlinkText(((GameKey) Main.Submodule!.CycleModifierKey).ToString()));
-            deepEditMessage.SetTextVariable("CYCLE_BACK_KEY", HyperlinkTexts.GetKeyHyperlinkText(((GameKey) Main.Submodule!.CycleBackKey).ToString()));
-            deepEditMessage.SetTextVariable("CYCLE_NEXT_KEY", HyperlinkTexts.GetKeyHyperlinkText(((GameKey) Main.Submodule!.CycleNextKey).ToString()));
-            deepEditMessage.SetTextVariable("MOVE_UP_KEY", HyperlinkTexts.GetKeyHyperlinkText(((GameKey) Main.Submodule!.MoveUpKey).ToString()));
-            deepEditMessage.SetTextVariable("MOVE_DOWN_KEY", HyperlinkTexts.GetKeyHyperlinkText(((GameKey) Main.Submodule!.MoveDownKey).ToString()));
-            deepEditMessage.SetTextVariable("MOUSE_CLICK", HyperlinkTexts.GetKeyHyperlinkText(InputKey.LeftMouseButton.ToString()));
-            deepEditMessage.SetTextVariable("ROTATE_MODIFIER_KEY", HyperlinkTexts.GetKeyHyperlinkText(((GameKey) Main.Submodule!.RotateModifierKey).ToString()));
-            deepEditMessage.SetTextVariable("ROTATE_MODIFIER_ALTERNATE", HyperlinkTexts.GetKeyHyperlinkText(((GameKey) Main.Submodule!.RotateAlternateModifierKey).ToString()));
-            deepEditMessage.SetTextVariable("ROTATE_BACK_KEY", HyperlinkTexts.GetKeyHyperlinkText(((GameKey) Main.Submodule!.RotatePreviousKey).ToString()));
-            deepEditMessage.SetTextVariable("ROTATE_NEXT_KEY", HyperlinkTexts.GetKeyHyperlinkText(((GameKey) Main.Submodule!.RotateNextKey).ToString()));
-            deepEditMessage.SetTextVariable("ROTATE_FORWARD_KEY", HyperlinkTexts.GetKeyHyperlinkText(((GameKey) Main.Submodule!.RotateForwardKey).ToString()));
-            deepEditMessage.SetTextVariable("ROTATE_BACKWARD_KEY", HyperlinkTexts.GetKeyHyperlinkText(((GameKey) Main.Submodule!.RotateBackwardsKey).ToString()));
-            deepEditMessage.SetTextVariable("SCALE_MODIFIER_KEY", HyperlinkTexts.GetKeyHyperlinkText(((GameKey) Main.Submodule!.ScaleModifierKey).ToString()));
-            deepEditMessage.SetTextVariable("SCALE_BACK_KEY", HyperlinkTexts.GetKeyHyperlinkText(((GameKey) Main.Submodule!.ScaleSmallerKey).ToString()));
-            deepEditMessage.SetTextVariable("SCALE_NEXT_KEY", HyperlinkTexts.GetKeyHyperlinkText(((GameKey) Main.Submodule!.ScaleBiggerKey).ToString()));
-            deepEditMessage.SetTextVariable("UNDELETE_MODIFIER_KEY", HyperlinkTexts.GetKeyHyperlinkText(((GameKey) Main.Submodule!.UnDeleteModifierKey).ToString()));
-            deepEditMessage.SetTextVariable("DELETE_KEY", HyperlinkTexts.GetKeyHyperlinkText(((GameKey) Main.Submodule!.DeleteKey).ToString()));
-            MBInformationManager.AddQuickInformation(deepEditMessage, Main.Settings.HintDurationSeconds * 1000, Hero.MainHero?.CharacterObject);
+            MBInformationManager.AddQuickInformation(GetDeepEditHelp(), Main.Settings.HintDurationSeconds * 1000, Hero.MainHero?.CharacterObject);
+        }
+
+        internal static TextObject GetDeepEditHelp(bool compact = false)
+        {
+            var deepEditMessage = new TextObject(compact
+                ? "{=player_settlement_panel_help_deep}{APPLY_KEY} — Apply   ·   {ESC_KEY} — Cancel\nWASD — Move camera   ·   Q/E — Rotate\n{DEEP_EDIT_KEY} — Return to placement\n{CYCLE_MODIFIER_KEY} + {CYCLE_BACK_KEY}/{CYCLE_NEXT_KEY} — Select part\n{ROTATE_MODIFIER_KEY} + {ROTATE_BACK_KEY}/{ROTATE_NEXT_KEY} — Rotate\n{ROTATE_MODIFIER_KEY} + {ROTATE_FORWARD_KEY}/{ROTATE_BACKWARD_KEY} — Tilt\n{ROTATE_MODIFIER_KEY} + {ROTATE_MODIFIER_ALTERNATE} + {ROTATE_FORWARD_KEY}/{ROTATE_BACKWARD_KEY} — Other axis\n{SCALE_MODIFIER_KEY} + {SCALE_BACK_KEY}/{SCALE_NEXT_KEY} — Scale\n{CYCLE_MODIFIER_KEY} + {MOVE_UP_KEY}/{MOVE_DOWN_KEY} — Raise/lower\n{DELETE_KEY} — Delete selected part\n{UNDELETE_MODIFIER_KEY} + {DELETE_KEY} — Undo deletion\n\nCtrl+{MOUSE_CLICK} — Select part under cursor\n{ROTATE_MODIFIER_KEY} + {MOUSE_CLICK} — Move part\nAlt+{RIGHT_MOUSE} — Rotate\nCtrl+{RIGHT_MOUSE} — Tilt on both axes\nCtrl+wheel up/down — Next/previous part\nShift+{RIGHT_MOUSE} — Scale\nCtrl+Shift+{RIGHT_MOUSE} — Raise/lower"
+                : "{=player_settlement_38}Press {HELP_KEY} for help. \r\nPress {APPLY_KEY} to apply or press {ESC_KEY} to cancel.  \r\nUse {DEEP_EDIT_KEY} to switch from deep edit mode to placement mode. \r\nUse {CYCLE_MODIFIER_KEY} and {CYCLE_BACK_KEY} / {CYCLE_NEXT_KEY} to change selected sub model.\r\nUse {ROTATE_MODIFIER_KEY} and {MOUSE_CLICK} to reposition. \r\nUse {ROTATE_MODIFIER_KEY} and {ROTATE_BACK_KEY} / {ROTATE_NEXT_KEY} to change rotation. \r\nUse {ROTATE_MODIFIER_KEY} and {ROTATE_FORWARD_KEY} / {ROTATE_BACKWARD_KEY} to change forward rotation. \r\nUse {ROTATE_MODIFIER_KEY} + {ROTATE_MODIFIER_ALTERNATE} and {ROTATE_FORWARD_KEY} / {ROTATE_BACKWARD_KEY} to change axis rotation. \r\nUse {SCALE_MODIFIER_KEY} and {SCALE_BACK_KEY} / {SCALE_NEXT_KEY} to change scale. \r\nUse {CYCLE_MODIFIER_KEY} and {MOVE_UP_KEY} / {MOVE_DOWN_KEY} to move up or down. \r\nUse {DELETE_KEY} to delete selection. \r\nUse {UNDELETE_MODIFIER_KEY} and {DELETE_KEY} to un-delete previous deletion.");
+            if (!compact)
+                deepEditMessage.SetTextVariable("HELP_KEY", FormatHelpKey(Main.Submodule!.HelpKey.GetInputKey(), compact));
+            deepEditMessage.SetTextVariable("ESC_KEY", FormatHelpKey(InputKey.Escape, compact));
+            deepEditMessage.SetTextVariable("APPLY_KEY", FormatHelpKey(Main.Submodule!.DeepEditApplyKey.GetInputKey(), compact));
+            deepEditMessage.SetTextVariable("DEEP_EDIT_KEY", FormatHelpKey(Main.Submodule!.DeepEditToggleKey.GetInputKey(), compact));
+            deepEditMessage.SetTextVariable("CYCLE_MODIFIER_KEY", FormatHelpKey((GameKey) Main.Submodule!.CycleModifierKey, compact));
+            deepEditMessage.SetTextVariable("CYCLE_BACK_KEY", FormatHelpKey((GameKey) Main.Submodule!.CycleBackKey, compact));
+            deepEditMessage.SetTextVariable("CYCLE_NEXT_KEY", FormatHelpKey((GameKey) Main.Submodule!.CycleNextKey, compact));
+            deepEditMessage.SetTextVariable("MOVE_UP_KEY", FormatHelpKey((GameKey) Main.Submodule!.MoveUpKey, compact));
+            deepEditMessage.SetTextVariable("MOVE_DOWN_KEY", FormatHelpKey((GameKey) Main.Submodule!.MoveDownKey, compact));
+            deepEditMessage.SetTextVariable("MOUSE_CLICK", FormatHelpKey(InputKey.LeftMouseButton, compact));
+            deepEditMessage.SetTextVariable("ROTATE_MODIFIER_KEY", FormatHelpKey((GameKey) Main.Submodule!.RotateModifierKey, compact));
+            deepEditMessage.SetTextVariable("ROTATE_MODIFIER_ALTERNATE", FormatHelpKey((GameKey) Main.Submodule!.RotateAlternateModifierKey, compact));
+            deepEditMessage.SetTextVariable("ROTATE_BACK_KEY", FormatHelpKey((GameKey) Main.Submodule!.RotatePreviousKey, compact));
+            deepEditMessage.SetTextVariable("ROTATE_NEXT_KEY", FormatHelpKey((GameKey) Main.Submodule!.RotateNextKey, compact));
+            deepEditMessage.SetTextVariable("ROTATE_FORWARD_KEY", FormatHelpKey((GameKey) Main.Submodule!.RotateForwardKey, compact));
+            deepEditMessage.SetTextVariable("ROTATE_BACKWARD_KEY", FormatHelpKey((GameKey) Main.Submodule!.RotateBackwardsKey, compact));
+            deepEditMessage.SetTextVariable("SCALE_MODIFIER_KEY", FormatHelpKey((GameKey) Main.Submodule!.ScaleModifierKey, compact));
+            deepEditMessage.SetTextVariable("SCALE_BACK_KEY", FormatHelpKey((GameKey) Main.Submodule!.ScaleSmallerKey, compact));
+            deepEditMessage.SetTextVariable("SCALE_NEXT_KEY", FormatHelpKey((GameKey) Main.Submodule!.ScaleBiggerKey, compact));
+            deepEditMessage.SetTextVariable("UNDELETE_MODIFIER_KEY", FormatHelpKey((GameKey) Main.Submodule!.UnDeleteModifierKey, compact));
+            deepEditMessage.SetTextVariable("DELETE_KEY", FormatHelpKey((GameKey) Main.Submodule!.DeleteKey, compact));
+            if (compact)
+                deepEditMessage.SetTextVariable("RIGHT_MOUSE", FormatHelpKey(InputKey.RightMouseButton, compact));
+
+            return deepEditMessage;
         }
 
         private DeepTransformEdit? MarkEdited(GameEntity? currentDeepTarget)
@@ -1701,8 +1735,22 @@ namespace BannerlordPlayerSettlement.Behaviours
             }
         }
 
+        internal void SelectDeepPart(Vec3 rayStart, Vec3 rayEnd, Vec2 mousePosition)
+        {
+            if (!IsDeepEdit || settlementVisualEntity == null)
+                return;
+
+            var hits = PlacementPartPicker.FindHits(settlementVisualEntity, settlementVisualEntityChildren, rayStart, rayEnd);
+            int? index = _partPicker.Pick(hits, mousePosition);
+            if (index.HasValue && index.Value != settlementVisualEntityChildren.IndexOf(currentDeepTarget!))
+                UpdateDeepTarget(index.Value, fromPointer: true);
+        }
+
         private void UpdateDeepTarget(bool forward)
         {
+            if (settlementVisualEntityChildren.Count == 0)
+                return;
+
             bool foundValidTarget = false;
             if (forward)
             {
@@ -1820,11 +1868,17 @@ namespace BannerlordPlayerSettlement.Behaviours
             return UpdateDeepTarget(idx);
         }
 
-        private bool UpdateDeepTarget(int idx)
+        private bool UpdateDeepTarget(int idx, bool fromPointer = false)
         {
+            if (!fromPointer)
+                _partPicker.Reset();
+
             RefreshVisualSelection();
 
             HideDeletedDeepEdits();
+            if (settlementVisualEntity == null || idx >= settlementVisualEntityChildren.Count)
+                return false;
+
 
             GameEntity? target = idx < 0 ? settlementVisualEntity : settlementVisualEntityChildren[idx];
 
@@ -2018,28 +2072,46 @@ namespace BannerlordPlayerSettlement.Behaviours
 
         private static void ShowPortPosHelp(bool forceShow = false)
         {
-            if (Main.Settings!.DisableAutoHints && !forceShow)
+            if (PlacementControlsPanel.HandleHint(forceShow) || (Main.Settings!.DisableAutoHints && !forceShow))
             {
                 return;
             }
-            TextObject portPosMessage = new TextObject("{=player_settlement_43}Choose your port position. \r\nPress {HELP_KEY} for help. \r\nClick {MOUSE_CLICK} anywhere to apply or press {ESC_KEY} to go back to previous.");
-            portPosMessage.SetTextVariable("HELP_KEY", TaleWorlds.Core.HyperlinkTexts.GetKeyHyperlinkText(Main.Submodule!.HelpKey.GetInputKey().ToString()));
-            portPosMessage.SetTextVariable("ESC_KEY", TaleWorlds.Core.HyperlinkTexts.GetKeyHyperlinkText(InputKey.Escape.ToString()));
-            portPosMessage.SetTextVariable("MOUSE_CLICK", HyperlinkTexts.GetKeyHyperlinkText(InputKey.LeftMouseButton.ToString()));
-            MBInformationManager.AddQuickInformation(portPosMessage, Main.Settings.HintDurationSeconds * 1000, Hero.MainHero?.CharacterObject);
+
+            MBInformationManager.AddQuickInformation(GetPortPosHelp(), Main.Settings.HintDurationSeconds * 1000, Hero.MainHero?.CharacterObject);
+        }
+
+        internal static TextObject GetPortPosHelp(bool compact = false)
+        {
+            var portPosMessage = new TextObject(compact
+                ? "{=player_settlement_panel_help_port}{ESC_KEY} — Return to the previous step\nWASD — Move camera   ·   Q/E — Rotate\n\n{MOUSE_CLICK} — Set port position"
+                : "{=player_settlement_43}Choose your port position. \r\nPress {HELP_KEY} for help. \r\nClick {MOUSE_CLICK} anywhere to apply or press {ESC_KEY} to go back to previous.");
+            if (!compact)
+                portPosMessage.SetTextVariable("HELP_KEY", FormatHelpKey(Main.Submodule!.HelpKey.GetInputKey(), compact));
+            portPosMessage.SetTextVariable("ESC_KEY", FormatHelpKey(InputKey.Escape, compact));
+            portPosMessage.SetTextVariable("MOUSE_CLICK", FormatHelpKey(InputKey.LeftMouseButton, compact));
+            return portPosMessage;
         }
 
         private static void ShowGatePosHelp(bool forceShow = false)
         {
-            if (Main.Settings!.DisableAutoHints && !forceShow)
+            if (PlacementControlsPanel.HandleHint(forceShow) || (Main.Settings!.DisableAutoHints && !forceShow))
             {
                 return;
             }
-            TextObject gatePosMessage = new TextObject("{=player_settlement_36}Choose your gate position. \r\nPress {HELP_KEY} for help. \r\nClick {MOUSE_CLICK} anywhere to apply or press {ESC_KEY} to go back to settlement placement.");
-            gatePosMessage.SetTextVariable("HELP_KEY", TaleWorlds.Core.HyperlinkTexts.GetKeyHyperlinkText(Main.Submodule!.HelpKey.GetInputKey().ToString()));
-            gatePosMessage.SetTextVariable("ESC_KEY", TaleWorlds.Core.HyperlinkTexts.GetKeyHyperlinkText(InputKey.Escape.ToString()));
-            gatePosMessage.SetTextVariable("MOUSE_CLICK", HyperlinkTexts.GetKeyHyperlinkText(InputKey.LeftMouseButton.ToString()));
-            MBInformationManager.AddQuickInformation(gatePosMessage, Main.Settings.HintDurationSeconds * 1000, Hero.MainHero?.CharacterObject);
+
+            MBInformationManager.AddQuickInformation(GetGatePosHelp(), Main.Settings.HintDurationSeconds * 1000, Hero.MainHero?.CharacterObject);
+        }
+
+        internal static TextObject GetGatePosHelp(bool compact = false)
+        {
+            var gatePosMessage = new TextObject(compact
+                ? "{=player_settlement_panel_help_gate}{ESC_KEY} — Return to settlement placement\nWASD — Move camera   ·   Q/E — Rotate\n\n{MOUSE_CLICK} — Set gate position"
+                : "{=player_settlement_36}Choose your gate position. \r\nPress {HELP_KEY} for help. \r\nClick {MOUSE_CLICK} anywhere to apply or press {ESC_KEY} to go back to settlement placement.");
+            if (!compact)
+                gatePosMessage.SetTextVariable("HELP_KEY", FormatHelpKey(Main.Submodule!.HelpKey.GetInputKey(), compact));
+            gatePosMessage.SetTextVariable("ESC_KEY", FormatHelpKey(InputKey.Escape, compact));
+            gatePosMessage.SetTextVariable("MOUSE_CLICK", FormatHelpKey(InputKey.LeftMouseButton, compact));
+            return gatePosMessage;
         }
 
         public void ApplyNow()
@@ -2108,6 +2180,7 @@ namespace BannerlordPlayerSettlement.Behaviours
 
         private void ResetDeepEdits()
         {
+            _partPicker.Reset();
             deepTransformEdits.Clear();
             deepEditScale = 1f;
             deepEdit = false;
@@ -2250,10 +2323,10 @@ namespace BannerlordPlayerSettlement.Behaviours
             gateSupported = settlementType != SettlementType.Village;
             portSupported = Main.IsWarSails && settlementType == SettlementType.Town && target.HasPort;
 
-            var title = new TextObject("{=player_settlement_42}Rebuild {SETTLEMENT}");
+            var title = new TextObject("{=player_settlement_local_42}Rebuild {SETTLEMENT}");
             title.SetTextVariable("SETTLEMENT", target.Name);
 
-            InformationManager.ShowTextInquiry(new TextInquiryData(title.ToString(), new TextObject("{=player_settlement_03}What would you like to name your settlement?").ToString(), true, true, GameTexts.FindText("str_ok", null).ToString(), GameTexts.FindText("str_cancel", null).ToString(),
+            PlacementInput.ShowNameInquiry(new TextInquiryData(title.ToString(), new TextObject("{=player_settlement_03}What would you like to name your settlement?").ToString(), true, true, GameTexts.FindText("str_ok", null).ToString(), GameTexts.FindText("str_cancel", null).ToString(),
                 (string settlementName) =>
                 {
                     Campaign.Current.TimeControlMode = CampaignTimeControlMode.Stop;
@@ -2483,7 +2556,7 @@ namespace BannerlordPlayerSettlement.Behaviours
                         void ConfirmAndApply()
                         {
                             var createPlayerSettlementText = settlementType == SettlementType.Village ? new TextObject("{=player_settlement_13}Build a Village").ToString() : settlementType == SettlementType.Castle ? new TextObject("{=player_settlement_19}Build a Castle").ToString() : new TextObject("{=player_settlement_04}Build a Town").ToString();
-                            var confirm = settlementType == SettlementType.Village ? new TextObject("{=player_settlement_14}Are you sure you want to build your village here?") : settlementType == SettlementType.Castle ? new TextObject("{=player_settlement_18}Are you sure you want to build your castle here?") : new TextObject("{=player_settlement_05}Are you sure you want to build your town here?");
+                            var confirm = settlementType == SettlementType.Village ? new TextObject("{=player_settlement_14}Are you sure you want to build your village here?") : settlementType == SettlementType.Castle ? new TextObject("{=player_settlement_local_18}Are you sure you want to build your castle here?") : new TextObject("{=player_settlement_05}Are you sure you want to build your town here?");
 
                             InformationManager.ShowInquiry(new InquiryData(createPlayerSettlementText, confirm.ToString(), true, true, GameTexts.FindText("str_ok", null).ToString(), GameTexts.FindText("str_cancel", null).ToString(),
                                 () =>
@@ -2592,12 +2665,12 @@ namespace BannerlordPlayerSettlement.Behaviours
                         return;
                     }
 
-                    var titleText = settlementType == SettlementType.Castle ? new TextObject("{=player_settlement_20}Choose castle culture") :
-                                    settlementType == SettlementType.Village ? new TextObject("{=player_settlement_11}Choose village culture")
-                                                                             : new TextObject("{=player_settlement_09}Choose town culture");
-                    var descriptionText = settlementType == SettlementType.Castle ? new TextObject("{=player_settlement_21}Choose the culture for {CASTLE}") :
-                                          settlementType == SettlementType.Village ? new TextObject("{=player_settlement_12}Choose the culture for {VILLAGE}")
-                                                                                     : new TextObject("{=player_settlement_10}Choose the culture for {TOWN}");
+                    var titleText = settlementType == SettlementType.Castle ? new TextObject("{=player_settlement_local_20}Choose castle culture") :
+                                    settlementType == SettlementType.Village ? new TextObject("{=player_settlement_local_11}Choose village culture")
+                                                                             : new TextObject("{=player_settlement_local_09}Choose town culture");
+                    var descriptionText = settlementType == SettlementType.Castle ? new TextObject("{=player_settlement_local_21}Choose the culture for {CASTLE}") :
+                                          settlementType == SettlementType.Village ? new TextObject("{=player_settlement_local_12}Choose the culture for {VILLAGE}")
+                                                                                     : new TextObject("{=player_settlement_local_10}Choose the culture for {TOWN}");
                     descriptionText.SetTextVariable("CASTLE", settlementName);
                     descriptionText.SetTextVariable("TOWN", settlementName);
                     descriptionText.SetTextVariable("VILLAGE", settlementName);
@@ -2649,7 +2722,7 @@ namespace BannerlordPlayerSettlement.Behaviours
             portSupported = Main.IsWarSails && settlementType == SettlementType.Town;
             PlacementSupported = false;
 
-            InformationManager.ShowTextInquiry(new TextInquiryData(new TextObject("{=player_settlement_39}Rebuild Player Settlement").ToString(), new TextObject("{=player_settlement_03}What would you like to name your settlement?").ToString(), true, true, GameTexts.FindText("str_ok", null).ToString(), GameTexts.FindText("str_cancel", null).ToString(),
+            PlacementInput.ShowNameInquiry(new TextInquiryData(new TextObject("{=player_settlement_local_39}Rebuild Player Settlement").ToString(), new TextObject("{=player_settlement_03}What would you like to name your settlement?").ToString(), true, true, GameTexts.FindText("str_ok", null).ToString(), GameTexts.FindText("str_cancel", null).ToString(),
                 (string settlementName) =>
                 {
                     Campaign.Current.TimeControlMode = CampaignTimeControlMode.Stop;
@@ -2866,7 +2939,7 @@ namespace BannerlordPlayerSettlement.Behaviours
                         void ConfirmAndApply()
                         {
                             var createPlayerSettlementText = settlementType == SettlementType.Village ? new TextObject("{=player_settlement_13}Build a Village").ToString() : settlementType == SettlementType.Castle ? new TextObject("{=player_settlement_19}Build a Castle").ToString() : new TextObject("{=player_settlement_04}Build a Town").ToString();
-                            var confirm = settlementType == SettlementType.Village ? new TextObject("{=player_settlement_14}Are you sure you want to build your village here?") : settlementType == SettlementType.Castle ? new TextObject("{=player_settlement_18}Are you sure you want to build your castle here?") : new TextObject("{=player_settlement_05}Are you sure you want to build your town here?");
+                            var confirm = settlementType == SettlementType.Village ? new TextObject("{=player_settlement_14}Are you sure you want to build your village here?") : settlementType == SettlementType.Castle ? new TextObject("{=player_settlement_local_18}Are you sure you want to build your castle here?") : new TextObject("{=player_settlement_05}Are you sure you want to build your town here?");
 
                             InformationManager.ShowInquiry(new InquiryData(createPlayerSettlementText, confirm.ToString(), true, true, GameTexts.FindText("str_ok", null).ToString(), GameTexts.FindText("str_cancel", null).ToString(),
                                 () =>
@@ -2989,12 +3062,12 @@ namespace BannerlordPlayerSettlement.Behaviours
                         return;
                     }
 
-                    var titleText = settlementType == SettlementType.Castle ? new TextObject("{=player_settlement_20}Choose castle culture") :
-                                    settlementType == SettlementType.Village ? new TextObject("{=player_settlement_11}Choose village culture")
-                                                                             : new TextObject("{=player_settlement_09}Choose town culture");
-                    var descriptionText = settlementType == SettlementType.Castle ? new TextObject("{=player_settlement_21}Choose the culture for {CASTLE}") :
-                                          settlementType == SettlementType.Village ? new TextObject("{=player_settlement_12}Choose the culture for {VILLAGE}")
-                                                                                     : new TextObject("{=player_settlement_10}Choose the culture for {TOWN}");
+                    var titleText = settlementType == SettlementType.Castle ? new TextObject("{=player_settlement_local_20}Choose castle culture") :
+                                    settlementType == SettlementType.Village ? new TextObject("{=player_settlement_local_11}Choose village culture")
+                                                                             : new TextObject("{=player_settlement_local_09}Choose town culture");
+                    var descriptionText = settlementType == SettlementType.Castle ? new TextObject("{=player_settlement_local_21}Choose the culture for {CASTLE}") :
+                                          settlementType == SettlementType.Village ? new TextObject("{=player_settlement_local_12}Choose the culture for {VILLAGE}")
+                                                                                     : new TextObject("{=player_settlement_local_10}Choose the culture for {TOWN}");
                     descriptionText.SetTextVariable("CASTLE", settlementName);
                     descriptionText.SetTextVariable("TOWN", settlementName);
                     descriptionText.SetTextVariable("VILLAGE", settlementName);
@@ -3045,7 +3118,7 @@ namespace BannerlordPlayerSettlement.Behaviours
             gateSupported = true;
             Campaign.Current.TimeControlMode = CampaignTimeControlMode.Stop;
 
-            InformationManager.ShowTextInquiry(new TextInquiryData(new TextObject("{=player_settlement_02}Create Player Settlement").ToString(), new TextObject("{=player_settlement_03}What would you like to name your settlement?").ToString(), true, true, GameTexts.FindText("str_ok", null).ToString(), GameTexts.FindText("str_cancel", null).ToString(),
+            PlacementInput.ShowNameInquiry(new TextInquiryData(new TextObject("{=player_settlement_02}Create Player Settlement").ToString(), new TextObject("{=player_settlement_03}What would you like to name your settlement?").ToString(), true, true, GameTexts.FindText("str_ok", null).ToString(), GameTexts.FindText("str_cancel", null).ToString(),
                 (string settlementName) =>
                 {
                     Campaign.Current.TimeControlMode = CampaignTimeControlMode.Stop;
@@ -3129,7 +3202,7 @@ namespace BannerlordPlayerSettlement.Behaviours
                         void ConfirmAndApply()
                         {
                             var createPlayerSettlementText = new TextObject("{=player_settlement_19}Build a Castle").ToString();
-                            var confirm = new TextObject("{=player_settlement_18}Are you sure you want to build your castle here?");
+                            var confirm = new TextObject("{=player_settlement_local_18}Are you sure you want to build your castle here?");
 
                             InformationManager.ShowInquiry(new InquiryData(createPlayerSettlementText, confirm.ToString(), true, true, GameTexts.FindText("str_ok", null).ToString(), GameTexts.FindText("str_cancel", null).ToString(),
                                 () =>
@@ -3181,8 +3254,8 @@ namespace BannerlordPlayerSettlement.Behaviours
                         return;
                     }
 
-                    var titleText = new TextObject("{=player_settlement_20}Choose castle culture");
-                    var descriptionText = new TextObject("{=player_settlement_21}Choose the culture for {CASTLE}");
+                    var titleText = new TextObject("{=player_settlement_local_20}Choose castle culture");
+                    var descriptionText = new TextObject("{=player_settlement_local_21}Choose the culture for {CASTLE}");
                     descriptionText.SetTextVariable("CASTLE", settlementName);
 
 
@@ -3377,7 +3450,7 @@ namespace BannerlordPlayerSettlement.Behaviours
             node.Attributes["owner"].Value = $"Faction.{Hero.MainHero.Clan.StringId}";
             node.Attributes["culture"].Value = $"Culture.{culture.StringId}";
 
-            TextObject encyclopediaText = new TextObject("{=player_settlement_24}{SETTLEMENT_NAME} was founded by {HERO_NAME} of the {FACTION_TERM} on {BUILD_TIME}");
+            TextObject encyclopediaText = new TextObject("{=player_settlement_local_24}{SETTLEMENT_NAME} was founded by {HERO_NAME} of the {FACTION_TERM} on {BUILD_TIME}");
             encyclopediaText.SetTextVariable("SETTLEMENT_NAME", PlayerSettlementItem.EncyclopediaLinkWithName(newId, new TextObject(settlementName)));
             encyclopediaText.SetTextVariable("HERO_NAME", Hero.MainHero.EncyclopediaLinkWithName);
             encyclopediaText.SetTextVariable("FACTION_TERM", Hero.MainHero.Clan.EncyclopediaLinkWithName);
@@ -3503,7 +3576,7 @@ namespace BannerlordPlayerSettlement.Behaviours
 
             Campaign.Current.TimeControlMode = CampaignTimeControlMode.Stop;
 
-            InformationManager.ShowTextInquiry(new TextInquiryData(new TextObject("{=player_settlement_02}Create Player Settlement").ToString(), new TextObject("{=player_settlement_03}What would you like to name your settlement?").ToString(), true, true, GameTexts.FindText("str_ok", null).ToString(), GameTexts.FindText("str_cancel", null).ToString(),
+            PlacementInput.ShowNameInquiry(new TextInquiryData(new TextObject("{=player_settlement_02}Create Player Settlement").ToString(), new TextObject("{=player_settlement_03}What would you like to name your settlement?").ToString(), true, true, GameTexts.FindText("str_ok", null).ToString(), GameTexts.FindText("str_cancel", null).ToString(),
                 (string settlementName) =>
                 {
                     Campaign.Current.TimeControlMode = CampaignTimeControlMode.Stop;
@@ -3658,8 +3731,8 @@ namespace BannerlordPlayerSettlement.Behaviours
                         return;
                     }
 
-                    var titleText = new TextObject("{=player_settlement_11}Choose village culture");
-                    var descriptionText = new TextObject("{=player_settlement_12}Choose the culture for {VILLAGE}");
+                    var titleText = new TextObject("{=player_settlement_local_11}Choose village culture");
+                    var descriptionText = new TextObject("{=player_settlement_local_12}Choose the culture for {VILLAGE}");
                     descriptionText.SetTextVariable("VILLAGE", settlementName);
 
 
@@ -3798,7 +3871,7 @@ namespace BannerlordPlayerSettlement.Behaviours
             newNodeComponent.Attributes["village_type"].Value = $"VillageType.{villageType}";
             newNodeComponent.Attributes["bound"].Value = $"Settlement.{bound?.StringId}";
 
-            TextObject encyclopediaText = new TextObject("{=player_settlement_24}{SETTLEMENT_NAME} was founded by {HERO_NAME} of the {FACTION_TERM} on {BUILD_TIME}");
+            TextObject encyclopediaText = new TextObject("{=player_settlement_local_24}{SETTLEMENT_NAME} was founded by {HERO_NAME} of the {FACTION_TERM} on {BUILD_TIME}");
             encyclopediaText.SetTextVariable("SETTLEMENT_NAME", PlayerSettlementItem.EncyclopediaLinkWithName(newId, new TextObject(settlementName)));
             encyclopediaText.SetTextVariable("HERO_NAME", Hero.MainHero.EncyclopediaLinkWithName);
             encyclopediaText.SetTextVariable("FACTION_TERM", Hero.MainHero.Clan.EncyclopediaLinkWithName);
@@ -3992,7 +4065,7 @@ namespace BannerlordPlayerSettlement.Behaviours
             portSupported = Main.IsWarSails;
             Campaign.Current.TimeControlMode = CampaignTimeControlMode.Stop;
 
-            InformationManager.ShowTextInquiry(new TextInquiryData(new TextObject("{=player_settlement_02}Create Player Settlement").ToString(), new TextObject("{=player_settlement_03}What would you like to name your settlement?").ToString(), true, true, GameTexts.FindText("str_ok", null).ToString(), GameTexts.FindText("str_cancel", null).ToString(),
+            PlacementInput.ShowNameInquiry(new TextInquiryData(new TextObject("{=player_settlement_02}Create Player Settlement").ToString(), new TextObject("{=player_settlement_03}What would you like to name your settlement?").ToString(), true, true, GameTexts.FindText("str_ok", null).ToString(), GameTexts.FindText("str_cancel", null).ToString(),
                 (string settlementName) =>
                 {
                     Campaign.Current.TimeControlMode = CampaignTimeControlMode.Stop;
@@ -4189,8 +4262,8 @@ namespace BannerlordPlayerSettlement.Behaviours
                         return;
                     }
 
-                    var titleText = new TextObject("{=player_settlement_09}Choose town culture");
-                    var descriptionText = new TextObject("{=player_settlement_10}Choose the culture for {TOWN}");
+                    var titleText = new TextObject("{=player_settlement_local_09}Choose town culture");
+                    var descriptionText = new TextObject("{=player_settlement_local_10}Choose the culture for {TOWN}");
                     descriptionText.SetTextVariable("TOWN", settlementName);
 
 
@@ -4269,31 +4342,49 @@ namespace BannerlordPlayerSettlement.Behaviours
 
         private static void ShowSettlementPlacementHelp(bool forceShow = false)
         {
-            if (Main.Settings!.DisableAutoHints && !forceShow)
+            if (PlacementControlsPanel.HandleHint(forceShow) || (Main.Settings!.DisableAutoHints && !forceShow))
             {
                 return;
             }
-            TextObject settlementPlacementMessage = new TextObject("{=player_settlement_37}Choose your settlement. \r\nPress {HELP_KEY} for help. \r\nClick {MOUSE_CLICK} anywhere to apply or press {ESC_KEY} to cancel.  \r\nUse {DEEP_EDIT_KEY} to switch to deep edit mode. \r\nUse {CYCLE_MODIFIER_KEY} and {CYCLE_BACK_KEY} / {CYCLE_NEXT_KEY} to change visual options.\r\nUse {ROTATE_MODIFIER_KEY} and {ROTATE_BACK_KEY} / {ROTATE_NEXT_KEY} to change rotation. \r\nUse {ROTATE_MODIFIER_KEY} and {ROTATE_FORWARD_KEY} / {ROTATE_BACKWARD_KEY} to change forward rotation. \r\nUse {ROTATE_MODIFIER_KEY} + {ROTATE_MODIFIER_ALTERNATE} and {ROTATE_FORWARD_KEY} / {ROTATE_BACKWARD_KEY} to change axis rotation. \r\nUse {SCALE_MODIFIER_KEY} and {SCALE_BACK_KEY} / {SCALE_NEXT_KEY} to change scale. \r\nUse {CYCLE_MODIFIER_KEY} and {MOVE_UP_KEY} / {MOVE_DOWN_KEY} to move up or down.");
-            settlementPlacementMessage.SetTextVariable("HELP_KEY", TaleWorlds.Core.HyperlinkTexts.GetKeyHyperlinkText(Main.Submodule!.HelpKey.GetInputKey().ToString()));
-            settlementPlacementMessage.SetTextVariable("ESC_KEY", TaleWorlds.Core.HyperlinkTexts.GetKeyHyperlinkText(InputKey.Escape.ToString()));
-            settlementPlacementMessage.SetTextVariable("MOUSE_CLICK", HyperlinkTexts.GetKeyHyperlinkText(InputKey.LeftMouseButton.ToString()));
-            settlementPlacementMessage.SetTextVariable("DEEP_EDIT_KEY", TaleWorlds.Core.HyperlinkTexts.GetKeyHyperlinkText(Main.Submodule!.DeepEditToggleKey.GetInputKey().ToString()));
-            settlementPlacementMessage.SetTextVariable("CYCLE_MODIFIER_KEY", HyperlinkTexts.GetKeyHyperlinkText(((GameKey) Main.Submodule!.CycleModifierKey).ToString()));
-            settlementPlacementMessage.SetTextVariable("CYCLE_BACK_KEY", HyperlinkTexts.GetKeyHyperlinkText(((GameKey) Main.Submodule!.CycleBackKey).ToString()));
-            settlementPlacementMessage.SetTextVariable("CYCLE_NEXT_KEY", HyperlinkTexts.GetKeyHyperlinkText(((GameKey) Main.Submodule!.CycleNextKey).ToString()));
-            settlementPlacementMessage.SetTextVariable("MOVE_UP_KEY", HyperlinkTexts.GetKeyHyperlinkText(((GameKey) Main.Submodule!.MoveUpKey).ToString()));
-            settlementPlacementMessage.SetTextVariable("MOVE_DOWN_KEY", HyperlinkTexts.GetKeyHyperlinkText(((GameKey) Main.Submodule!.MoveDownKey).ToString()));
-            settlementPlacementMessage.SetTextVariable("ROTATE_MODIFIER_KEY", HyperlinkTexts.GetKeyHyperlinkText(((GameKey) Main.Submodule!.RotateModifierKey).ToString()));
-            settlementPlacementMessage.SetTextVariable("ROTATE_MODIFIER_ALTERNATE", HyperlinkTexts.GetKeyHyperlinkText(((GameKey) Main.Submodule!.RotateAlternateModifierKey).ToString()));
-            settlementPlacementMessage.SetTextVariable("ROTATE_BACK_KEY", HyperlinkTexts.GetKeyHyperlinkText(((GameKey) Main.Submodule!.RotatePreviousKey).ToString()));
-            settlementPlacementMessage.SetTextVariable("ROTATE_NEXT_KEY", HyperlinkTexts.GetKeyHyperlinkText(((GameKey) Main.Submodule!.RotateNextKey).ToString()));
-            settlementPlacementMessage.SetTextVariable("ROTATE_FORWARD_KEY", HyperlinkTexts.GetKeyHyperlinkText(((GameKey) Main.Submodule!.RotateForwardKey).ToString()));
-            settlementPlacementMessage.SetTextVariable("ROTATE_BACKWARD_KEY", HyperlinkTexts.GetKeyHyperlinkText(((GameKey) Main.Submodule!.RotateBackwardsKey).ToString()));
-            settlementPlacementMessage.SetTextVariable("SCALE_MODIFIER_KEY", HyperlinkTexts.GetKeyHyperlinkText(((GameKey) Main.Submodule!.ScaleModifierKey).ToString()));
-            settlementPlacementMessage.SetTextVariable("SCALE_BACK_KEY", HyperlinkTexts.GetKeyHyperlinkText(((GameKey) Main.Submodule!.ScaleSmallerKey).ToString()));
-            settlementPlacementMessage.SetTextVariable("SCALE_NEXT_KEY", HyperlinkTexts.GetKeyHyperlinkText(((GameKey) Main.Submodule!.ScaleBiggerKey).ToString()));
-            MBInformationManager.AddQuickInformation(settlementPlacementMessage, Main.Settings.HintDurationSeconds * 1000, Hero.MainHero?.CharacterObject);
+
+            MBInformationManager.AddQuickInformation(GetSettlementPlacementHelp(), Main.Settings.HintDurationSeconds * 1000, Hero.MainHero?.CharacterObject);
         }
+
+        internal static TextObject GetSettlementPlacementHelp(bool compact = false)
+        {
+            var settlementPlacementMessage = new TextObject(compact
+                ? "{=player_settlement_panel_help_place}{ESC_KEY} — Cancel\nWASD — Move camera   ·   Q/E — Rotate\n{DEEP_EDIT_KEY} — Deep edit\n{CYCLE_MODIFIER_KEY} + {CYCLE_BACK_KEY}/{CYCLE_NEXT_KEY} — Switch model\n{ROTATE_MODIFIER_KEY} + {ROTATE_BACK_KEY}/{ROTATE_NEXT_KEY} — Rotate\n{ROTATE_MODIFIER_KEY} + {ROTATE_FORWARD_KEY}/{ROTATE_BACKWARD_KEY} — Tilt\n{ROTATE_MODIFIER_KEY} + {ROTATE_MODIFIER_ALTERNATE} + {ROTATE_FORWARD_KEY}/{ROTATE_BACKWARD_KEY} — Other axis\n{SCALE_MODIFIER_KEY} + {SCALE_BACK_KEY}/{SCALE_NEXT_KEY} — Scale\n{CYCLE_MODIFIER_KEY} + {MOVE_UP_KEY}/{MOVE_DOWN_KEY} — Raise/lower\n\n{MOUSE_CLICK} — Confirm\nAlt+{RIGHT_MOUSE} — Rotate\nCtrl+wheel up/down — Next/previous model\nCtrl+{RIGHT_MOUSE} — Tilt on both axes\nShift+{RIGHT_MOUSE} — Scale\nCtrl+Shift+{RIGHT_MOUSE} — Raise/lower"
+                : "{=player_settlement_37}Choose your settlement. \r\nPress {HELP_KEY} for help. \r\nClick {MOUSE_CLICK} anywhere to apply or press {ESC_KEY} to cancel.  \r\nUse {DEEP_EDIT_KEY} to switch to deep edit mode. \r\nUse {CYCLE_MODIFIER_KEY} and {CYCLE_BACK_KEY} / {CYCLE_NEXT_KEY} to change visual options.\r\nUse {ROTATE_MODIFIER_KEY} and {ROTATE_BACK_KEY} / {ROTATE_NEXT_KEY} to change rotation. \r\nUse {ROTATE_MODIFIER_KEY} and {ROTATE_FORWARD_KEY} / {ROTATE_BACKWARD_KEY} to change forward rotation. \r\nUse {ROTATE_MODIFIER_KEY} + {ROTATE_MODIFIER_ALTERNATE} and {ROTATE_FORWARD_KEY} / {ROTATE_BACKWARD_KEY} to change axis rotation. \r\nUse {SCALE_MODIFIER_KEY} and {SCALE_BACK_KEY} / {SCALE_NEXT_KEY} to change scale. \r\nUse {CYCLE_MODIFIER_KEY} and {MOVE_UP_KEY} / {MOVE_DOWN_KEY} to move up or down.");
+            if (!compact)
+                settlementPlacementMessage.SetTextVariable("HELP_KEY", FormatHelpKey(Main.Submodule!.HelpKey.GetInputKey(), compact));
+            settlementPlacementMessage.SetTextVariable("ESC_KEY", FormatHelpKey(InputKey.Escape, compact));
+            settlementPlacementMessage.SetTextVariable("MOUSE_CLICK", FormatHelpKey(InputKey.LeftMouseButton, compact));
+            settlementPlacementMessage.SetTextVariable("DEEP_EDIT_KEY", FormatHelpKey(Main.Submodule!.DeepEditToggleKey.GetInputKey(), compact));
+            settlementPlacementMessage.SetTextVariable("CYCLE_MODIFIER_KEY", FormatHelpKey((GameKey) Main.Submodule!.CycleModifierKey, compact));
+            settlementPlacementMessage.SetTextVariable("CYCLE_BACK_KEY", FormatHelpKey((GameKey) Main.Submodule!.CycleBackKey, compact));
+            settlementPlacementMessage.SetTextVariable("CYCLE_NEXT_KEY", FormatHelpKey((GameKey) Main.Submodule!.CycleNextKey, compact));
+            settlementPlacementMessage.SetTextVariable("MOVE_UP_KEY", FormatHelpKey((GameKey) Main.Submodule!.MoveUpKey, compact));
+            settlementPlacementMessage.SetTextVariable("MOVE_DOWN_KEY", FormatHelpKey((GameKey) Main.Submodule!.MoveDownKey, compact));
+            settlementPlacementMessage.SetTextVariable("ROTATE_MODIFIER_KEY", FormatHelpKey((GameKey) Main.Submodule!.RotateModifierKey, compact));
+            settlementPlacementMessage.SetTextVariable("ROTATE_MODIFIER_ALTERNATE", FormatHelpKey((GameKey) Main.Submodule!.RotateAlternateModifierKey, compact));
+            settlementPlacementMessage.SetTextVariable("ROTATE_BACK_KEY", FormatHelpKey((GameKey) Main.Submodule!.RotatePreviousKey, compact));
+            settlementPlacementMessage.SetTextVariable("ROTATE_NEXT_KEY", FormatHelpKey((GameKey) Main.Submodule!.RotateNextKey, compact));
+            settlementPlacementMessage.SetTextVariable("ROTATE_FORWARD_KEY", FormatHelpKey((GameKey) Main.Submodule!.RotateForwardKey, compact));
+            settlementPlacementMessage.SetTextVariable("ROTATE_BACKWARD_KEY", FormatHelpKey((GameKey) Main.Submodule!.RotateBackwardsKey, compact));
+            settlementPlacementMessage.SetTextVariable("SCALE_MODIFIER_KEY", FormatHelpKey((GameKey) Main.Submodule!.ScaleModifierKey, compact));
+            settlementPlacementMessage.SetTextVariable("SCALE_BACK_KEY", FormatHelpKey((GameKey) Main.Submodule!.ScaleSmallerKey, compact));
+            settlementPlacementMessage.SetTextVariable("SCALE_NEXT_KEY", FormatHelpKey((GameKey) Main.Submodule!.ScaleBiggerKey, compact));
+            if (compact)
+                settlementPlacementMessage.SetTextVariable("RIGHT_MOUSE", FormatHelpKey(InputKey.RightMouseButton, compact));
+
+            return settlementPlacementMessage;
+        }
+
+        private static string FormatHelpKey(InputKey key, bool compact) =>
+            compact ? PlacementControlsPanel.FormatKey(key) : HyperlinkTexts.GetKeyHyperlinkText(key.ToString());
+
+        private static string FormatHelpKey(GameKey key, bool compact) =>
+            compact ? PlacementControlsPanel.FormatKey(key.KeyboardKey.InputKey) : HyperlinkTexts.GetKeyHyperlinkText(key.ToString());
 
         private static void InitTownBuildings(Settlement townSettlement)
         {
@@ -4451,7 +4542,7 @@ namespace BannerlordPlayerSettlement.Behaviours
             node.Attributes["owner"].Value = $"Faction.{Hero.MainHero.Clan.StringId}";
             node.Attributes["culture"].Value = $"Culture.{culture.StringId}";
 
-            TextObject encyclopediaText = new TextObject("{=player_settlement_24}{SETTLEMENT_NAME} was founded by {HERO_NAME} of the {FACTION_TERM} on {BUILD_TIME}");
+            TextObject encyclopediaText = new TextObject("{=player_settlement_local_24}{SETTLEMENT_NAME} was founded by {HERO_NAME} of the {FACTION_TERM} on {BUILD_TIME}");
             encyclopediaText.SetTextVariable("SETTLEMENT_NAME", PlayerSettlementItem.EncyclopediaLinkWithName(newId, new TextObject(settlementName)));
             encyclopediaText.SetTextVariable("HERO_NAME", Hero.MainHero.EncyclopediaLinkWithName);
             encyclopediaText.SetTextVariable("FACTION_TERM", Hero.MainHero.Clan.EncyclopediaLinkWithName);

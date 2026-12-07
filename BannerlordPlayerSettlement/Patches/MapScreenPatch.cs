@@ -1,4 +1,4 @@
-﻿
+
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -7,6 +7,7 @@ using System.Reflection;
 
 using BannerlordPlayerSettlement.Behaviours;
 using BannerlordPlayerSettlement.Extensions;
+using BannerlordPlayerSettlement.UI;
 using BannerlordPlayerSettlement.UI.Viewmodels;
 
 using HarmonyLib;
@@ -18,6 +19,7 @@ using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.CampaignSystem.Siege;
 using TaleWorlds.Core;
+using TaleWorlds.InputSystem;
 using TaleWorlds.Library;
 
 namespace BannerlordPlayerSettlement.Patches
@@ -64,18 +66,12 @@ namespace BannerlordPlayerSettlement.Patches
             }
         }
 
-        static MapScreenPatch()
-        {
-            Main.Harmony?.Patch(AccessTools.DeclaredMethod(typeof(MapScreen), "TaleWorlds.CampaignSystem.GameState.IMapStateHandler.AfterWaitTick"), prefix: new HarmonyMethod(typeof(MapScreenPatch), nameof(AfterWaitTick)));
-        }
-
+        [HarmonyPrefix]
+        [HarmonyPatch("TaleWorlds.CampaignSystem.GameState.IMapStateHandler.AfterWaitTick")]
         public static bool AfterWaitTick(ref MapScreen __instance, ref MapViewsContainer ____mapViewsContainer, float dt)
         {
-            if (__instance.SceneLayer.Input.IsHotKeyReleased("ToggleEscapeMenu") &&
-                    PlayerSettlementBehaviour.Instance != null &&
-                    (PlayerSettlementBehaviour.Instance.IsPlacingSettlement ||
-                    PlayerSettlementBehaviour.Instance.IsPlacingPort ||
-                        PlayerSettlementBehaviour.Instance.IsPlacingGate))
+            if (!PlacementInput.IsNaming && PlayerSettlementBehaviour.Instance?.IsPlacing == true &&
+                __instance.SceneLayer.Input.IsKeyReleased(InputKey.Escape))
             {
                 if (!____mapViewsContainer.IsThereAnyViewIsEscaped())
                 {
@@ -97,6 +93,24 @@ namespace BannerlordPlayerSettlement.Patches
         public static bool HandleLeftMouseButtonClick(ref MapScreen __instance, MapEntityVisual visualOfSelectedEntity, CampaignVec2 intersectionPoint, PathFaceRecord mouseOverFaceIndex, bool isDoubleClick)
         {
 
+            var input = __instance.SceneLayer.Input;
+            var behaviour = PlayerSettlementBehaviour.Instance;
+            if (!PlacementInput.IsNaming && behaviour?.CanTransformPlacement == true &&
+                PlacementInput.ReadMouseGesture(input, input.IsKeyDown(InputKey.RightMouseButton)) != PlacementMouseGesture.None)
+            {
+                return false;
+            }
+
+            if (!PlacementInput.IsNaming && behaviour?.IsDeepEdit == true && input.GetIsMouseActive() &&
+                PlacementInput.IsControlOnlyDown(input))
+            {
+                Vec3 rayStart = Vec3.Zero;
+                Vec3 rayEnd = Vec3.Zero;
+                __instance.SceneLayer.SceneView.TranslateMouse(ref rayStart, ref rayEnd);
+                behaviour.SelectDeepPart(rayStart, rayEnd, input.GetMousePositionPixel());
+                return false;
+            }
+
             if (__instance.SceneLayer.Input.GetIsMouseActive() && PlayerSettlementBehaviour.Instance != null && PlayerSettlementBehaviour.Instance.IsPlacingPort && !intersectionPoint.IsOnLand && mouseOverFaceIndex.IsValid() && PlayerSettlementBehaviour.Instance.PlacementSupported)
             {
                 PlayerSettlementBehaviour.Instance.ApplyNow();
@@ -111,7 +125,6 @@ namespace BannerlordPlayerSettlement.Patches
             {
                 if (PlayerSettlementBehaviour.Instance.IsDeepEdit)
                 {
-                    // TODO: Determine if raycast could select a part?
                     return false;
                 }
                 PlayerSettlementBehaviour.Instance.StartGatePlacement();
